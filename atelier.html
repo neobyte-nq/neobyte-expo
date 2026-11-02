@@ -3,9 +3,9 @@
 <title>L’atelier des cubes · NEOBYTE</title>
 <style>
 /* Atelier: sala intunecata cu trei console de joc; cuburile lucioase sunt vedeta, restul interfetei ramane discret */
-:root{--navy:#040d1f;--panou:#091a33e6;--linie:#2c527a;--blue:#58ddff;--gold:#ffce56;--text:#f0f9ff;--stins:#afc6d8;color-scheme:dark}
+:root{--navy:#040d1f;--panou:#091a3359;--linie:#2c527a;--blue:#58ddff;--gold:#ffce56;--text:#f0f9ff;--stins:#afc6d8;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--navy);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;overscroll-behavior:none}
-body::before{content:"";position:fixed;inset:-16px;z-index:-1;background:linear-gradient(#040d1fd9,#040d1ff5),url(interior.png) center/cover;filter:blur(9px)}
+html{background:#040d1f}body{background:transparent;isolation:isolate}body::before{content:"";position:fixed;inset:-16px;z-index:-1;pointer-events:none;background:linear-gradient(#040d1f38,#040d1f70),url(interior.png) center/cover;filter:blur(4px)}.panou,.tabs{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px max(16px,4vw)}
 .logo{font-weight:800;letter-spacing:.14em;font-size:18px;white-space:nowrap}.logo b{color:var(--gold)}
 .link{flex:none;padding:8px 13px;border:1px solid var(--gold);border-radius:99px;background:#040d1fcc;color:var(--gold);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.link:hover{background:var(--gold);color:var(--navy)}
@@ -37,8 +37,12 @@ body{padding-bottom:70px}
 @keyframes neobyte-news-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(max-width:650px){body{padding-bottom:54px}.neobyte-ticker{height:52px}.neobyte-ticker .live{padding:0 9px;font-size:12px}.neobyte-ticker .moving{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.neobyte-ticker .moving{animation-duration:120s}}
+.logo-em{display:inline-block;box-sizing:border-box;width:1.6em;height:1.6em;margin-right:.35em;padding:.1em;vertical-align:middle;background:#fff;border-radius:22%;box-shadow:0 0 10px #ffce5666}
+
+/* Meniul de joc: albastru translucid */
+.tabs,.panou{background:rgba(5,49,100,.62);border-color:#58baff88}
 </style></head><body>
-<header><div class="logo">🌳 NEO<b>BYTE</b></div><nav class="nav"><a class="link" href="index.html#hol" data-t="hall"></a><a class="link" href="https://www.neobyte.fr/" data-t="acasa"></a><button class="link" id="limba" type="button" title="FR · EN · RO"></button></nav></header>
+<header><div class="logo"><img class="logo-em" src="neobyte-emblema.png" alt="" width="36" height="36">NEO<b>BYTE</b></div><nav class="nav"><a class="link" href="index.html#hol" data-t="hall"></a><a class="link" href="https://www.neobyte.fr/" data-t="acasa"></a><button class="link" id="limba" type="button" title="FR · EN · RO"></button></nav></header>
 <main><div class="cap"><h1 data-t="titlu"></h1><div class="tabs" role="tablist"><button class="tab" role="tab" data-m="cascade" aria-selected="true" data-t="t1"></button><button class="tab" role="tab" data-m="puzzle" aria-selected="false" data-t="t2"></button><button class="tab" role="tab" data-m="constr" aria-selected="false" data-t="t3"></button></div></div>
 <section class="mod" id="m-cascade"><div class="scena"><canvas id="c1" width="600" height="1120" style="width:min(100%,300px,calc((100vh - 220px)*.5357));aspect-ratio:600/1120" aria-label="Cascade de cubes"></canvas><div class="tactil"><button data-a="g" aria-label="Gauche">◀</button><button data-a="r" aria-label="Tourner">⟳</button><button data-a="b" aria-label="Lâcher">▼</button><button data-a="d" aria-label="Droite">▶</button></div></div>
 <aside class="panou"><div class="dublu"><div><h2 data-t="score"></h2><div class="val" id="s1">0</div></div><div><h2 data-t="record"></h2><div class="val" id="r1">0</div></div><div><h2 data-t="linii"></h2><div class="val" id="l1">0</div></div><div><h2></h2><div class="val" id="n1">1</div></div></div><h2 data-t="urm"></h2><canvas id="urm" width="240" height="160" style="width:120px;height:80px;box-shadow:none"></canvas><button class="mare" id="start1" type="button"></button><div class="neobee"><img src="neobee_front.png" alt=""><span id="b1"></span></div></aside></section>
@@ -77,10 +81,19 @@ function start(){G=Array.from({length:RA},()=>Array(CO).fill(0));sc=li=0;ni=1;sa
 function arataScor(){$('s1').textContent=sc;$('l1').textContent=li;$('n1').textContent=ni}
 function fix(){P.m.forEach((l,j)=>l.forEach((v,i)=>{if(v&&P.y+j>=0)G[P.y+j][P.x+i]=P.c}));const pl=[];G.forEach((l,y)=>{if(l.every(Boolean))pl.push(y)});if(pl.length){pl.forEach(y=>G[y].forEach((c,x)=>{for(let k=0;k<7;k++)scin.push({x:(x+.5)*K,y:(y+.5)*K,vx:(Math.random()-.5)*7,vy:(Math.random()-.8)*7,v:1,c})}));sterge={pl,t:0};sc+=[0,100,300,500,800][pl.length]*ni;li+=pl.length;ni=1+(li/10|0);if(pl.length===4)sp('b1','m_tetra');arataScor();P=null}else apare()}
 function mic(a){if(mort||!P)return;if(a==='g'&&!lov(P.m,P.x-1,P.y))P.x--;if(a==='d'&&!lov(P.m,P.x+1,P.y))P.x++;if(a==='j'){if(!lov(P.m,P.x,P.y+1))P.y++;else fix()}if(a==='r'){const r=rot(P.m);for(const d of[0,-1,1,-2,2])if(!lov(r,P.x+d,P.y)){P.m=r;P.x+=d;break}}if(a==='b'){while(!lov(P.m,P.x,P.y+1)){P.y++;sc+=2}arataScor();fix()}}
-function deseneazaUrm(){xu.clearRect(0,0,240,160);const m=U.m,s=48,ox=(240-m[0].length*s)/2,oy=(160-m.length*s)/2;m.forEach((l,j)=>l.forEach((v,i)=>{if(v)xu.drawImage(cub(U.c,s),ox+i*s,oy+j*s)}))}
+function teava(col,s,mask){const k='pipe'+col+s+mask;if(cache[k])return cache[k];const c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d'),h=s/2;
+ const ends=[[h,0],[s,h],[h,s],[0,h]];const path=()=>{g.beginPath();ends.forEach(([x,y],i)=>{if(mask&(1<<i)){g.moveTo(h,h);g.lineTo(x,y)}});if(!mask){g.moveTo(h,s*.12);g.lineTo(h,s*.88)}};
+ g.lineCap='round';
+ const metal=g.createLinearGradient(0,0,s,s);metal.addColorStop(0,'#3b2115');metal.addColorStop(.18,'#a65b31');metal.addColorStop(.34,'#f6d19b');metal.addColorStop(.43,'#fff3d4');metal.addColorStop(.52,'#c68a48');metal.addColorStop(.73,'#754225');metal.addColorStop(.88,'#e6b875');metal.addColorStop(1,'#4b2b1b');
+ path();g.strokeStyle='#21140e';g.lineWidth=s*.73;g.stroke();path();g.strokeStyle='#e4b971';g.lineWidth=s*.65;g.stroke();path();g.strokeStyle=metal;g.lineWidth=s*.56;g.stroke();
+ g.save();g.translate(-s*.065,-s*.065);path();g.strokeStyle='#fff4cfb0';g.lineWidth=s*.055;g.stroke();g.restore();
+ ends.forEach(([x,y],i)=>{if(!(mask&(1<<i)))return;g.save();g.translate(x,y);g.rotate(i*Math.PI/2);g.fillStyle='#8c5422';g.fillRect(-s*.39,-s*.09,s*.78,s*.22);g.fillStyle='#edc77a';g.fillRect(-s*.39,-s*.07,s*.78,s*.045);g.fillStyle='#342216';for(const a of[-.23,.23]){g.beginPath();g.arc(s*a,0,s*.035,0,7);g.fill()}g.restore()});
+ g.beginPath();g.arc(h,h,s*.20,0,Math.PI*2);g.fillStyle='#59341d';g.fill();g.strokeStyle='#e9bb67';g.lineWidth=s*.035;g.stroke();g.beginPath();g.arc(h,h,s*.115,0,7);g.fillStyle=col;g.fill();g.strokeStyle='#fff8';g.lineWidth=s*.025;g.stroke();return cache[k]=c}
+function racord(m,x,y){return (m[y-1]?.[x]?1:0)|(m[y]?.[x+1]?2:0)|(m[y+1]?.[x]?4:0)|(m[y]?.[x-1]?8:0)}
+function deseneazaUrm(){xu.clearRect(0,0,240,160);const m=U.m,s=48,ox=(240-m[0].length*s)/2,oy=(160-m.length*s)/2;m.forEach((l,j)=>l.forEach((v,i)=>{if(v)xu.drawImage(teava(U.c,s,racord(m,i,j)),ox+i*s,oy+j*s)}))}
 function desen1(){const g=x1;fond(g,600,1120);g.strokeStyle='#ffffff0e';g.lineWidth=1;for(let i=1;i<CO;i++){g.beginPath();g.moveTo(i*K+.5,0);g.lineTo(i*K+.5,1120);g.stroke()}for(let j=1;j<RA;j++){g.beginPath();g.moveTo(0,j*K+.5);g.lineTo(600,j*K+.5);g.stroke()}
- if(G)G.forEach((l,y)=>l.forEach((c,x)=>{if(c){if(sterge&&sterge.pl.includes(y)){g.globalAlpha=1-sterge.t;g.drawImage(cub('#ffffff',K),x*K,y*K);g.globalAlpha=1}else g.drawImage(cub(c,K),x*K,y*K)}}));
- if(P&&!mort){let f=P.y;while(!lov(P.m,P.x,f+1))f++;g.globalAlpha=.22;P.m.forEach((l,j)=>l.forEach((v,i)=>{if(v&&f+j>=0)g.drawImage(cub(P.c,K),(P.x+i)*K,(f+j)*K)}));g.globalAlpha=1;g.shadowColor=P.c;g.shadowBlur=24;P.m.forEach((l,j)=>l.forEach((v,i)=>{if(v&&P.y+j>=0)g.drawImage(cub(P.c,K),(P.x+i)*K,(P.y+j)*K)}));g.shadowBlur=0}
+ if(G)G.forEach((l,y)=>l.forEach((c,x)=>{if(c){if(sterge&&sterge.pl.includes(y)){g.globalAlpha=1-sterge.t;g.drawImage(teava('#ffffff',K,racord(G,x,y)),x*K,y*K);g.globalAlpha=1}else g.drawImage(teava(c,K,racord(G,x,y)),x*K,y*K)}}));
+ if(P&&!mort){let f=P.y;while(!lov(P.m,P.x,f+1))f++;g.globalAlpha=.22;P.m.forEach((l,j)=>l.forEach((v,i)=>{if(v&&f+j>=0)g.drawImage(teava(P.c,K,racord(P.m,i,j)),(P.x+i)*K,(f+j)*K)}));g.globalAlpha=1;g.shadowColor=P.c;g.shadowBlur=24;P.m.forEach((l,j)=>l.forEach((v,i)=>{if(v&&P.y+j>=0)g.drawImage(teava(P.c,K,racord(P.m,i,j)),(P.x+i)*K,(P.y+j)*K)}));g.shadowBlur=0}
  for(const p of scin){g.globalAlpha=Math.max(0,p.v);g.fillStyle=p.c;g.fillRect(p.x,p.y,9,9)}g.globalAlpha=1;
  if(mort){g.fillStyle='#040d1fb0';g.fillRect(0,0,600,1120);g.fillStyle='#ffce56';g.textAlign='center';g.font='800 56px Georgia,serif';g.fillText(tx.t1.toUpperCase(),300,520);g.fillStyle='#f0f9ff';g.font='600 30px system-ui';g.fillText(G?tx.over:tx.apasa,300,578)}}
 function pas1(t){if(!mort){if(sterge){sterge.t+=.06;if(sterge.t>=1){sterge.pl.forEach(y=>{G.splice(y,1);G.unshift(Array(CO).fill(0))});sterge=null;apare()}}else if(t-ult>Math.max(90,720-ni*62)){ult=t;mic('j')}}scin.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.v-=.025});scin=scin.filter(p=>p.v>0);desen1()}
@@ -98,7 +111,7 @@ const sc2=p=>p===tr||p.loc?pz.s:pz.s*.52;
 function poz(p){const s=sc2(p),w=Math.max(...p.m.map(c=>c[0]))+1,h=Math.max(...p.m.map(c=>c[1]))+1;return p.loc?{x:pz.bx+p.loc[0]*pz.s,y:pz.by+p.loc[1]*pz.s,s,w,h}:{x:p.x-w*s/2,y:p.y-h*s/2,s,w,h}}
 function desen2(t){const g=x2,{W,H,s,bx,by}=pz;fond(g,W2,H2);g.fillStyle='#ffffff08';g.fillRect(0,by+H*s+18,W2,3);for(let y=0;y<H;y++)for(let x=0;x<W;x++){g.fillStyle=(x+y)%2?'#123864':'#0f2f56';g.beginPath();g.roundRect(bx+x*s+2,by+y*s+2,s-4,s-4,9);g.fill()}
  g.strokeStyle='#ffce56';g.lineWidth=4;g.shadowColor='#ffce56';g.shadowBlur=16;g.strokeRect(bx-5,by-5,W*s+10,H*s+10);g.shadowBlur=0;
- const ord=pz.pc.filter(p=>p!==tr).concat(tr?[tr]:[]);for(const p of ord){const q=poz(p),c=cub(p.c,Math.round(q.s));if(p===tr){g.shadowColor=p.c;g.shadowBlur=28}for(const[x,y]of p.m)g.drawImage(c,q.x+x*q.s,q.y+y*q.s);g.shadowBlur=0}
+ const ord=pz.pc.filter(p=>p!==tr).concat(tr?[tr]:[]);for(const p of ord){const q=poz(p);if(p===tr){g.shadowColor=p.c;g.shadowBlur=28}for(const[x,y]of p.m){const has=(a,b)=>p.m.some(([px,py])=>px===a&&py===b),mask=(has(x,y-1)?1:0)|(has(x+1,y)?2:0)|(has(x,y+1)?4:0)|(has(x-1,y)?8:0);g.drawImage(teava(p.c,Math.round(q.s),mask),q.x+x*q.s,q.y+y*q.s)}g.shadowBlur=0}
  if(fin){g.fillStyle='#040d1f99';g.fillRect(0,0,W2,H2);g.textAlign='center';g.fillStyle='#ffce56';g.font='800 64px Georgia,serif';g.fillText(tx.bravo,W2/2,H2/2-6);g.fillStyle='#f0f9ff';g.font='600 30px system-ui';g.fillText(nv<2?tx.p_urm:tx.p_fin,W2/2,H2/2+46)}}
 const pct=e=>{const r=$('c2').getBoundingClientRect();return{x:(e.clientX-r.left)*W2/r.width,y:(e.clientY-r.top)*H2/r.height}};
 function ocupa(p,on){p.m.forEach(([x,y])=>pz.gr[p.loc[1]+y][p.loc[0]+x]=on?p:null)}
