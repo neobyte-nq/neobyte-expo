@@ -33,6 +33,7 @@
 .acasa:hover{background:var(--gold);color:var(--navy)}
 .acasa:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:650px){.sus-dr .tag{display:none}}
+.holo{pointer-events:none}
 </style></head><body>
 <section class="screen exterior active" id="exterior" aria-label="Séquence 1 : l’entrée de FABRIKQ"><div class="landscape"></div><div class="vignette"></div><header class="topbar"><div class="logo">🌳 NEO<b>BYTE</b> <span style="font-size:.5em">EXPO · FABRIKQ</span></div><div class="sus-dr"><span class="tag">DEFAULT 0 · EXPO · SANS IA</span><a class="acasa" href="https://www.neobyte.fr/" title="Retour au portail NEOBYTE" aria-label="Accueil : retour au portail NEOBYTE">🏠 Accueil</a></div></header><div class="intro" id="intro"><strong>Bonjour ! Je suis NeoBee.</strong><br>Je vous invite à découvrir FABRIKQ ! 🐝🤖</div><button class="gate" id="gate" aria-label="Entrer dans la fabrique FABRIKQ" data-text="ENTRER DANS FABRIKQ"></button><button class="bee" id="bee" aria-label="NeoBee, lancer la séquence d’entrée"><span class="jet"></span><img src="neobee_front.png" id="sprite" alt="NeoBee de face"></button><button class="action" id="start">▶ Entrer avec NeoBee</button><div class="hint">Cliquez sur NeoBee, sur la porte ou sur le bouton.</div></section>
 <section class="screen loading" id="loading" aria-label="Transition de chargement"><div class="tunnel"></div><div class="loadbox"><div style="font-size:55px;color:#ffcd52">🌳</div><h1>FABRIKQ</h1><p>Chargement de la fabrique...</p><div class="progress" role="progressbar" aria-label="Chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><i id="fill"></i></div><p id="percent">0%</p></div></section>
@@ -84,7 +85,8 @@ function incarcare(){show(load);let n=0;const P=M.incarcare,progress=$('progress
 function aplica(p){if(p.sprite)setSprite(p.sprite);if(p.clase)bee.classList.add(...p.clase);if(p.poarta==='deschisa')gate.classList.add('open');if(p.scena==='incarcare')incarcare()}
 function enter(){if(busy||drag)return;bee.removeAttribute('style');busy=true;start.disabled=true;$('intro').innerHTML=T.intro_plecare;for(const p of M.intrare){if(p.t===0)aplica(p);else later(()=>aplica(p),p.t)}}
 for(const el of [start,gate,bee])el.addEventListener('click',enter);
-document.querySelectorAll('.menu').forEach(btn=>btn.addEventListener('click',()=>{$('message').innerHTML=T.mesaj_alegere.replace('{nume}',btn.dataset.name)}));
+document.querySelectorAll('.menu').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.name==='CRÉATION'){location.href='atelier.html';return}$('message').innerHTML=T.mesaj_alegere.replace('{nume}',btn.dataset.name)}));
+if(location.hash==='#hol'){show(inside);$('message').innerHTML=T.mesaj_bun_venit}
 $('back').addEventListener('click',()=>{clearTimers();bee.removeAttribute('style');suppressClick=false;busy=false;start.disabled=false;bee.className='bee';gate.classList.remove('open');setSprite(M.repaus);$('intro').innerHTML=T.intro;$('fill').style.width='0';$('percent').textContent='0%';show(ext)});
 setTimeout(()=>ext.classList.add('ready'),M.scena_gata_ms);
 })();
