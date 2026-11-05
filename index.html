@@ -97,7 +97,7 @@ function incarcare(){show(load);let n=0;const P=M.incarcare,progress=$('progress
 function aplica(p){if(p.sprite)setSprite(p.sprite);if(p.clase)bee.classList.add(...p.clase);if(p.poarta==='deschisa')gate.classList.add('open');if(p.scena==='incarcare')incarcare()}
 function enter(){if(busy||drag)return;bee.removeAttribute('style');busy=true;start.disabled=true;$('intro').innerHTML=T.intro_plecare;for(const p of M.intrare){if(p.t===0)aplica(p);else later(()=>aplica(p),p.t)}}
 for(const el of [start,gate,bee])el.addEventListener('click',enter);
-document.querySelectorAll('.menu').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.name==='CRÉATION'){location.href='atelier.html';return}if(btn.dataset.name==='ÉDUCATION'){location.href='educatie.html';return}$('message').innerHTML=T.mesaj_alegere.replace('{nume}',btn.dataset.name)}));
+document.querySelectorAll('.menu').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.name==='CRÉATION'){location.href='atelier.html';return}if(btn.dataset.name==='ÉDUCATION'){location.href='educatie.html';return}if(btn.dataset.name==='INNOVATION'){location.href='innovation.html';return}$('message').innerHTML=T.mesaj_alegere.replace('{nume}',btn.dataset.name)}));
 if(location.hash==='#hol'){show(inside);$('message').innerHTML=T.mesaj_bun_venit}
 $('back').addEventListener('click',()=>{clearTimers();bee.removeAttribute('style');suppressClick=false;busy=false;start.disabled=false;bee.className='bee';gate.classList.remove('open');setSprite(M.repaus);$('intro').innerHTML=T.intro;$('fill').style.width='0';$('percent').textContent='0%';show(ext)});
 setTimeout(()=>ext.classList.add('ready'),M.scena_gata_ms);
