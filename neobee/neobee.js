@@ -24,6 +24,8 @@
     butonSunet: true,
     limba: null,                       // gol = limba paginii
     laClic: null,
+    laDa: null,                        // la „Da” dupa un traseu; gol = secventa de intrare
+    laNu: null,                        // la „Nu”; gol = se intoarce in coltul ei
     laIntrare: null                    // ruleaza la sfarsitul secventei, la 4000 ms
   };
 
@@ -64,7 +66,12 @@
   border:1px solid #62e8ff9c;border-radius:18px;box-shadow:0 0 30px #00cfff32;color:#fff;font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;visibility:hidden;opacity:0}
 .nb-bula.nb-vizibil{visibility:visible;opacity:1;animation:nb-urca .4s ease-out}
 .nb-bula.nb-iese{visibility:visible;opacity:0;transition:opacity .7s;pointer-events:none}
-.nb-bula .nb-nume{color:#ffce56}.nb-bula a{color:#58ddff}
+.nb-bula .nb-nume{color:#ffce56}
+.nb-alege{display:flex;gap:8px;margin-top:10px}
+.nb-alege button{flex:1;min-height:36px;padding:6px 10px;border:1px solid #ffce56;border-radius:999px;background:transparent;color:#ffce56;font:700 13px system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer}
+.nb-alege button:first-child{background:#ffce56;color:#03132a}
+.nb-alege button:hover{filter:brightness(1.12)}
+.nb-alege button:focus-visible{outline:3px solid #fff;outline-offset:2px}.nb-bula a{color:#58ddff}
 @keyframes nb-plutire{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--nb-sus,7px)*-1))}}
 @keyframes nb-leagan{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
 @keyframes nb-jet{from{opacity:.65}to{opacity:1}}
@@ -241,6 +248,20 @@
         clearTimeout(tBula); clearTimeout(tIese);
         bula.classList.remove('nb-vizibil', 'nb-iese');
         bula.replaceChildren(nume, ' ', curata(t));
+        /* Butoane de raspuns: bula ramane pana la alegere. */
+        if (opt.butoane && opt.butoane.length) {
+          opt.ramane = true;
+          const rand = document.createElement('div');
+          rand.className = 'nb-alege';
+          for (const b of opt.butoane) {
+            const x = document.createElement('button');
+            x.type = 'button';
+            x.textContent = L[b.text] || b.text;
+            x.addEventListener('click', () => { inchide(); b.la(api); });
+            rand.appendChild(x);
+          }
+          bula.appendChild(rand);
+        }
         void bula.offsetWidth;
         bula.classList.add('nb-vizibil');
         aseazaBula();
@@ -308,6 +329,20 @@
         if (ok && S.laIntrare) S.laIntrare(api);
         return ok;
       });
+    }
+    /* Se intoarce cu spatele, merge inapoi in coltul ei si saluta. */
+    function intoarce() {
+      const r = scena(), p = tel.matches ? S.pozitieTelefon : S.pozitie;
+      const l = albina.offsetWidth, h = albina.offsetHeight, a = albina.getBoundingClientRect();
+      const x = (r.right - p.dreapta - l / 2 - r.left) / r.width;
+      const y = (r.bottom - p.jos - h / 2 - r.top) / r.height;
+      const spreDreapta = r.left + r.width * x > a.left + a.width / 2;
+      return secventa([
+        { t: 0, imagine: 'profil', oglinda: spreDreapta, stare: 'mers' },
+        { t: 320, imagine: 'back', oglinda: false },
+        { t: 640, imagine: 'profil', oglinda: spreDreapta, muta: { x, y, durata: 1500 } },
+        { t: 2140, imagine: S.repaus, stare: 'repaus', oglinda: false, spune: 'altaData' }
+      ]).then(ok => { if (ok) mutat = false; return ok; });
     }
     function mergi(x, y) {
       const r = scena(), a = albina.getBoundingClientRect();
@@ -404,7 +439,13 @@
             stare('repaus'); faImagine(S.repaus);
             albina.classList.remove('nb-oglinda');
             /* La oprire sta cu fata si saluta; traseu.spune: false il lasa tacut. */
-            if (traseu.spune !== false) spune(traseu.spune || 'prezentare');
+            if (traseu.spune !== false) {
+              if (traseu.spune) spune(traseu.spune);
+              else spune('prezentare', { butoane: [
+                { text: 'da', la: () => (S.laDa ? S.laDa(api) : intra()) },   // Da: merge inainte, spre poarta
+                { text: 'nu', la: () => (S.laNu ? S.laNu(api) : intoarce()) } // Nu: se intoarce in coltul ei
+              ] });
+            }
             gata(true);
             return;
           }
@@ -484,7 +525,7 @@
     document.addEventListener('visibilitychange', vizibil);
 
     /* ---- restul ---- */
-    bula.addEventListener('click', e => { if (!e.target.closest('a')) inchide(); });
+    bula.addEventListener('click', e => { if (!e.target.closest('a,button')) inchide(); });
     const tasta = e => { if (e.key === 'Escape') inchide(); };
     document.addEventListener('keydown', tasta);
     const redimensionare = () => {
@@ -511,7 +552,7 @@
 
     const api = {
       spune, inchide, intra, mergi, secventa, reia, sunet, stare, destroy,
-      inregistreaza, opresteInregistrarea, poza, reda,
+      inregistreaza, opresteInregistrarea, poza, reda, intoarce,
       seInregistreaza: () => !!inreg,
       seteazaLimba(l) { S.limba = l; corp.setAttribute('aria-label', limba().eticheta || 'NeoBee'); deseneazaSunet(); },
       albina, bula
