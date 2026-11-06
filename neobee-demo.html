@@ -1,0 +1,50 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proba NeoBee</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Scena plina cu fabrica in fundal, panou mic de comenzi in stanga sus. */
+:root{--navy:#03132a;--panou:#031e40e6;--linie:#62e8ff9c;--text:#fff;--stins:#b9d6e6;--aur:#ffce56;--font:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--navy) url(background.png) center/cover no-repeat fixed;color:var(--text);font-family:var(--font);overflow:hidden}
+.panou{box-sizing:border-box;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));width:min(320px,calc(100vw - 32px));max-height:calc(100% - 300px);overflow:auto;display:grid;gap:12px;padding:14px 16px;background:var(--panou);border:1px solid var(--linie);border-radius:14px}
+h1{margin:0;font-size:17px;letter-spacing:.08em}h1 b{color:var(--aur)}
+p{margin:0;font-size:13px;line-height:1.45;color:var(--stins)}
+.rand{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button,select{box-sizing:border-box;min-height:40px;width:100%;padding:8px 10px;border:1px solid var(--linie);border-radius:9px;background:#0a2d57;color:var(--text);font:600 13px var(--font);cursor:pointer}
+button:hover{background:#124179}
+button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label{display:grid;gap:4px;font-size:12px;color:var(--stins)}
+@media(max-width:650px){.panou{max-height:calc(100% - 290px);gap:8px;padding:10px 12px}.ascunde{display:none}}
+</style>
+</head><body>
+<section class="panou" aria-label="Comenzi de probă">
+  <h1>NEO<b>BYTE</b> · NeoBee</h1>
+  <p class="ascunde">Mesaje scrise dinainte, fără AI. Trage-o cu mouse-ul sau cu degetul. Atinge bula ca să o închizi.</p>
+  <div class="rand">
+    <button id="salut" type="button">Salut</button>
+    <button id="lung" type="button">Mesaj lung</button>
+    <button id="stanga" type="button">Mergi în stânga</button>
+    <button id="dreapta" type="button">Mergi în dreapta</button>
+    <button id="intra" type="button">▶ Secvența de intrare</button>
+    <button id="reia" type="button">↺ Revino la început</button>
+  </div>
+  <label for="limba">Limba
+    <select id="limba"><option value="fr">Français</option><option value="en">English</option><option value="ro" selected>Română</option></select>
+  </label>
+</section>
+<script src="neobee/neobee.js"></script>
+<script>
+(function(){
+  var nb=NeoBee.creeaza({limba:'ro',laClic:function(n){n.intra()},laIntrare:function(n){setTimeout(function(){n.reia();n.spune('hol')},900)}});
+  var $=function(i){return document.getElementById(i)};
+  nb.spune('bunVenit');
+  $('salut').onclick=function(){nb.spune('bunVenit')};
+  $('lung').onclick=function(){nb.spune('hol')};
+  $('stanga').onclick=function(){nb.mergi(.35,.68)};
+  $('dreapta').onclick=function(){nb.mergi(.8,.6)};
+  $('intra').onclick=function(){nb.intra()};
+  $('reia').onclick=function(){nb.reia()};
+  $('limba').onchange=function(e){nb.seteazaLimba(e.target.value);nb.spune('bunVenit')};
+})();
+</script>
+</body></html>
