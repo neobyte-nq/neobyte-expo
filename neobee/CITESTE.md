@@ -10,3 +10,4 @@ Voyage 3D isi pastreaza NeoBee din scena 3D; componenta este pentru paginile 2D.
 Apasa Inregistreaza, trage NeoBee, alege optional cum sta (Salut, Fata, Spate, Profil, Zbor), apoi Opreste.
 Traseele (max. 10, max. 60 s) raman doar in browserul tau. „Copiaza” da un rand nb.reda({...}); care reda traseul pe orice pagina cu NeoBee.
 Pozitiile sunt in procente din ecran, deci traseul merge si pe telefon. Fara poze alese, NeoBee se intoarce singura dupa directie.
+- La sfarsitul unui traseu NeoBee sta cu fata si spune mesajul „prezentare” (Bine ai venit! Pot să îți prezint FABRIKQ?).

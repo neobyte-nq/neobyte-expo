@@ -7,6 +7,7 @@ window.NeoBeeMesaje = {
     sunetPornit: 'Couper le bourdonnement',
     sunetOprit: 'Activer le bourdonnement',
     bunVenit: 'Bonjour ! Je suis NeoBee. Je vous invite à découvrir FABRIKQ !',
+    prezentare: 'Bienvenue ! Je peux vous présenter FABRIKQ ?',
     plecare: 'On se retrouve à l’intérieur !',
     hol: 'Bienvenue dans FABRIKQ ! Choisissez un hologramme pour l’explorer.',
     alegere: 'Vous avez choisi <strong>{nume}</strong>.'
@@ -17,6 +18,7 @@ window.NeoBeeMesaje = {
     sunetPornit: 'Turn the buzz off',
     sunetOprit: 'Turn the buzz on',
     bunVenit: 'Hello! I’m NeoBee. Come and discover FABRIKQ!',
+    prezentare: 'Welcome! May I show you around FABRIKQ?',
     plecare: 'See you inside!',
     hol: 'Welcome to FABRIKQ! Choose a hologram to explore it.',
     alegere: 'You chose <strong>{nume}</strong>.'
@@ -27,6 +29,7 @@ window.NeoBeeMesaje = {
     sunetPornit: 'Oprește zumzetul',
     sunetOprit: 'Pornește zumzetul',
     bunVenit: 'Bună! Sunt NeoBee. Te invit să descoperi FABRIKQ!',
+    prezentare: 'Bine ai venit! Pot să îți prezint FABRIKQ?',
     plecare: 'Ne vedem înăuntru!',
     hol: 'Bine ai venit în FABRIKQ! Alege o hologramă ca să o explorezi.',
     alegere: 'Ai ales <strong>{nume}</strong>.'

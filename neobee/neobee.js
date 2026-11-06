@@ -402,6 +402,9 @@
           if (t >= (traseu.durata || P[P.length - 1][0])) {
             rafId = 0; incheie = null;
             stare('repaus'); faImagine(S.repaus);
+            albina.classList.remove('nb-oglinda');
+            /* La oprire sta cu fata si saluta; traseu.spune: false il lasa tacut. */
+            if (traseu.spune !== false) spune(traseu.spune || 'prezentare');
             gata(true);
             return;
           }
