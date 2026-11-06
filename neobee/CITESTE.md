@@ -12,3 +12,6 @@ Traseele (max. 10, max. 60 s) raman doar in browserul tau. „Copiaza” da un r
 Pozitiile sunt in procente din ecran, deci traseul merge si pe telefon. Fara poze alese, NeoBee se intoarce singura dupa directie.
 - La sfarsitul unui traseu NeoBee sta cu fata si spune mesajul „prezentare” (Bine ai venit! Pot să îți prezint FABRIKQ?).
 - La intrebare apar butoanele Da / Nu. Da: merge inainte spre poarta (secventa de intrare). Nu: se intoarce cu spatele, revine in coltul ei si spune „Bine, poate altă dată!”.
+
+## Loc de joaca public: neobee-joaca.html
+Pentru vizitatori, in franceza la pornire (EN si RO de ales). Fara „Copiaza”. In hol: butonul „🐝 Jouer” langa „Accueil” (pe telefon raman doar iconitele).
