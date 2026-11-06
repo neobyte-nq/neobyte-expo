@@ -5,3 +5,8 @@ Din cod: const nb = NeoBee.creeaza({...}); nb.spune('hol'); nb.mergi(.3,.6); nb.
 Mesajele se schimba in neobee/neobee-mesaje.js (fr, en, ro).
 Decizii: plutire 7 px / 2,8 s; o singura bula (aspect hol, ascundere dupa regula escape game); tragere cu mouse si deget.
 Voyage 3D isi pastreaza NeoBee din scena 3D; componenta este pentru paginile 2D.
+
+## Inregistrare (neobee-demo.html, fila „● Înregistrare”)
+Apasa Inregistreaza, trage NeoBee, alege optional cum sta (Salut, Fata, Spate, Profil, Zbor), apoi Opreste.
+Traseele (max. 10, max. 60 s) raman doar in browserul tau. „Copiaza” da un rand nb.reda({...}); care reda traseul pe orice pagina cu NeoBee.
+Pozitiile sunt in procente din ecran, deci traseul merge si pe telefon. Fara poze alese, NeoBee se intoarce singura dupa directie.

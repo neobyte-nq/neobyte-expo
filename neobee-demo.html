@@ -2,42 +2,92 @@
 <title>Proba NeoBee</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Scena plina cu fabrica in fundal, panou mic de comenzi in stanga sus. */
-:root{--navy:#03132a;--panou:#031e40e6;--linie:#62e8ff9c;--text:#fff;--stins:#b9d6e6;--aur:#ffce56;--font:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark}
+/* Scena plina cu fabrica in fundal, panou de comenzi cu doua file: Proba si Inregistrare. */
+:root{--navy:#03132a;--panou:#031e40e6;--linie:#62e8ff9c;--text:#fff;--stins:#b9d6e6;--aur:#ffce56;--rec:#ff4d5e;--buton:#0a2d57;--buton-sus:#124179;--font:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--navy) url(background.png) center/cover no-repeat fixed;color:var(--text);font-family:var(--font);overflow:hidden}
-.panou{box-sizing:border-box;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));width:min(320px,calc(100vw - 32px));max-height:calc(100% - 300px);overflow:auto;display:grid;gap:12px;padding:14px 16px;background:var(--panou);border:1px solid var(--linie);border-radius:14px}
+.panou{box-sizing:border-box;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));width:min(330px,calc(100vw - 32px));max-height:calc(100% - 300px);overflow:auto;display:grid;gap:12px;padding:14px 16px;background:var(--panou);border:1px solid var(--linie);border-radius:14px}
 h1{margin:0;font-size:17px;letter-spacing:.08em}h1 b{color:var(--aur)}
 p{margin:0;font-size:13px;line-height:1.45;color:var(--stins)}
+.file{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border:1px solid var(--linie);border-radius:10px}
+.file button{min-height:34px;border:0;background:transparent;color:var(--stins)}
+.file button[aria-selected="true"]{background:var(--buton-sus);color:var(--text)}
 .rand{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button,select{box-sizing:border-box;min-height:40px;width:100%;padding:8px 10px;border:1px solid var(--linie);border-radius:9px;background:#0a2d57;color:var(--text);font:600 13px var(--font);cursor:pointer}
-button:hover{background:#124179}
+.rand.trei{grid-template-columns:repeat(3,1fr)}
+button,select{box-sizing:border-box;min-height:40px;width:100%;padding:8px 10px;border:1px solid var(--linie);border-radius:9px;background:var(--buton);color:var(--text);font:600 13px var(--font);cursor:pointer}
+button:hover:not(:disabled){background:var(--buton-sus)}
+button:disabled{opacity:.4;cursor:default}
 button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
 label{display:grid;gap:4px;font-size:12px;color:var(--stins)}
+.eticheta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stins)}
+.rec{border-color:var(--rec)}
+.rec.activ{background:var(--rec);color:#fff}
+.stare{display:flex;align-items:center;gap:8px;min-height:20px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--stins)}
+.punct{width:10px;height:10px;border-radius:50%;background:var(--stins);flex:none}
+.activ .punct,.stare.activ .punct{background:var(--rec);animation:clipeste 1s infinite}
+@keyframes clipeste{50%{opacity:.25}}
+.poze button[aria-pressed="true"]{border-color:var(--aur);color:var(--aur)}
+.lista{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.lista li{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--linie);border-radius:9px}
+.lista li span{min-width:0;font-size:13px;font-variant-numeric:tabular-nums}
+.lista li button{min-height:32px;width:auto;padding:4px 9px}
+.gol{font-size:13px;color:var(--stins)}
+textarea{box-sizing:border-box;width:100%;min-height:90px;padding:8px;border:1px solid var(--linie);border-radius:9px;background:#020c1c;color:var(--text);font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
 @media(max-width:650px){.panou{max-height:calc(100% - 290px);gap:8px;padding:10px 12px}.ascunde{display:none}}
+@media(prefers-reduced-motion:reduce){.activ .punct,.stare.activ .punct{animation:none}}
 </style>
 </head><body>
-<section class="panou" aria-label="Comenzi de probă">
+<section class="panou" aria-label="Comenzi NeoBee">
   <h1>NEO<b>BYTE</b> · NeoBee</h1>
-  <p class="ascunde">Mesaje scrise dinainte, fără AI. Trage-o cu mouse-ul sau cu degetul. Atinge bula ca să o închizi.</p>
-  <div class="rand">
-    <button id="salut" type="button">Salut</button>
-    <button id="lung" type="button">Mesaj lung</button>
-    <button id="stanga" type="button">Mergi în stânga</button>
-    <button id="dreapta" type="button">Mergi în dreapta</button>
-    <button id="intra" type="button">▶ Secvența de intrare</button>
-    <button id="reia" type="button">↺ Revino la început</button>
+  <div class="file" role="tablist" aria-label="Meniu">
+    <button type="button" role="tab" id="fila-proba" aria-controls="proba" aria-selected="true">Probă</button>
+    <button type="button" role="tab" id="fila-rec" aria-controls="inregistrare" aria-selected="false">● Înregistrare</button>
   </div>
-  <label for="limba">Limba
-    <select id="limba"><option value="fr">Français</option><option value="en">English</option><option value="ro" selected>Română</option></select>
-  </label>
+
+  <div id="proba" role="tabpanel" aria-labelledby="fila-proba" style="display:grid;gap:12px">
+    <p class="ascunde">Mesaje scrise dinainte, fără AI. Trage-o cu mouse-ul sau cu degetul. Atinge bula ca să o închizi.</p>
+    <div class="rand">
+      <button id="salut" type="button">Salut</button>
+      <button id="lung" type="button">Mesaj lung</button>
+      <button id="stanga" type="button">Mergi în stânga</button>
+      <button id="dreapta" type="button">Mergi în dreapta</button>
+      <button id="intra" type="button">▶ Secvența de intrare</button>
+      <button id="reia" type="button">↺ Revino la început</button>
+    </div>
+    <label for="limba">Limba
+      <select id="limba"><option value="fr">Français</option><option value="en">English</option><option value="ro" selected>Română</option></select>
+    </label>
+  </div>
+
+  <div id="inregistrare" role="tabpanel" aria-labelledby="fila-rec" hidden style="display:grid;gap:12px">
+    <p class="ascunde">Apasă Înregistrează, apoi trage NeoBee pe ecran. Poți schimba cum stă din butoanele de mai jos. Dacă nu alegi nimic, se întoarce singură după direcție.</p>
+    <button id="rec" class="rec" type="button">● Înregistrează</button>
+    <div class="stare" id="stare" aria-live="polite"><span class="punct"></span><span id="stare-text">Gata de înregistrare</span></div>
+    <span class="eticheta">Cum stă</span>
+    <div class="rand trei poze" id="poze">
+      <button type="button" data-poza="front">Salut</button>
+      <button type="button" data-poza="fata">Față</button>
+      <button type="button" data-poza="back">Spate</button>
+      <button type="button" data-poza="profil" data-oglinda="0">← Profil</button>
+      <button type="button" data-poza="profil" data-oglinda="1">Profil →</button>
+      <button type="button" data-poza="zbor_spate">Zbor</button>
+    </div>
+    <span class="eticheta">Trasee salvate</span>
+    <ul class="lista" id="lista"></ul>
+    <textarea id="cod" readonly hidden aria-label="Codul traseului"></textarea>
+  </div>
 </section>
 <script src="neobee/neobee.js"></script>
 <script>
 (function(){
-  var nb=NeoBee.creeaza({limba:'ro',laClic:function(n){n.intra()},laIntrare:function(n){setTimeout(function(){n.reia();n.spune('hol')},900)}});
   var $=function(i){return document.getElementById(i)};
+  var nb=NeoBee.creeaza({limba:'ro',
+    laClic:function(n){if(!n.seInregistreaza())n.intra()},
+    laIntrare:function(n){setTimeout(function(){n.reia();n.spune('hol')},900)}});
   nb.spune('bunVenit');
+
+  /* Fila Proba */
   $('salut').onclick=function(){nb.spune('bunVenit')};
   $('lung').onclick=function(){nb.spune('hol')};
   $('stanga').onclick=function(){nb.mergi(.35,.68)};
@@ -45,6 +95,68 @@ label{display:grid;gap:4px;font-size:12px;color:var(--stins)}
   $('intra').onclick=function(){nb.intra()};
   $('reia').onclick=function(){nb.reia()};
   $('limba').onchange=function(e){nb.seteazaLimba(e.target.value);nb.spune('bunVenit')};
+
+  /* File */
+  var file=[[$('fila-proba'),$('proba')],[$('fila-rec'),$('inregistrare')]];
+  file.forEach(function(f){f[0].onclick=function(){file.forEach(function(g){var da=g===f;g[0].setAttribute('aria-selected',String(da));g[1].hidden=!da})}});
+
+  /* Traseele raman doar in acest browser */
+  var trasee=[];
+  try{trasee=JSON.parse(localStorage.getItem('neobee-trasee'))||[]}catch(e){trasee=[]}
+  function salveaza(){try{localStorage.setItem('neobee-trasee',JSON.stringify(trasee))}catch(e){}}
+  var sec=function(ms){return (ms/1000).toFixed(1).replace('.',',')+' s'};
+
+  function deseneaza(){
+    var ul=$('lista');ul.innerHTML='';
+    if(!trasee.length){var g=document.createElement('li');g.className='gol';g.style.cssText='display:block;border:0;padding:0';g.textContent='Încă nu ai înregistrat nimic.';ul.appendChild(g);return}
+    trasee.forEach(function(t,i){
+      var li=document.createElement('li'),s=document.createElement('span');
+      s.textContent=t.nume+' · '+sec(t.traseu.durata);
+      li.appendChild(s);
+      [['▶','Redă '+t.nume,function(){if(!nb.seInregistreaza())nb.reda(t.traseu)}],
+       ['Copiază','Copiază codul pentru '+t.nume,function(){copiaza(t)}],
+       ['✕','Șterge '+t.nume,function(){trasee.splice(i,1);salveaza();deseneaza();$('cod').hidden=true}]
+      ].forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b[0];x.setAttribute('aria-label',b[1]);x.onclick=b[2];li.appendChild(x)});
+      ul.appendChild(li)});
+  }
+  function copiaza(t){
+    var cod='nb.reda('+JSON.stringify(t.traseu)+');';
+    var ta=$('cod');ta.value=cod;ta.hidden=false;
+    var arata=function(m){$('stare-text').textContent=m};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(cod).then(function(){arata(t.nume+' copiat. Trimite-l așa cum e.')},function(){ta.select();arata('Selectează textul de mai jos și copiază-l.')});
+    }else{ta.select();arata('Selectează textul de mai jos și copiază-l.')}
+  }
+
+  var ceas=null,start=0,LIMITA=60000;
+  function opreste(){
+    clearInterval(ceas);
+    var tr=nb.opresteInregistrarea();
+    $('rec').classList.remove('activ');$('rec').textContent='● Înregistrează';$('stare').classList.remove('activ');
+    document.querySelectorAll('#proba button').forEach(function(b){b.disabled=false});
+    document.querySelectorAll('#poze button').forEach(function(b){b.setAttribute('aria-pressed','false')});
+    var p0=tr&&tr.puncte[0];
+    if(tr&&(tr.poze.length>1||tr.puncte.some(function(q){return q[1]!==p0[1]||q[2]!==p0[2]}))){
+      var n=1;trasee.forEach(function(t){var m=/^Traseu (\d+)$/.exec(t.nume);if(m)n=Math.max(n,+m[1]+1)});
+      trasee.unshift({nume:'Traseu '+n,traseu:tr});trasee=trasee.slice(0,10);salveaza();deseneaza();
+      $('stare-text').textContent='Traseu '+n+' salvat. Apasă ▶ ca să-l vezi.';
+    }else $('stare-text').textContent='Nu s-a înregistrat nicio mișcare. Trage NeoBee în timpul înregistrării.';
+  }
+  $('rec').onclick=function(){
+    if(nb.seInregistreaza()){opreste();return}
+    nb.inregistreaza();start=Date.now();
+    $('rec').classList.add('activ');$('rec').textContent='■ Oprește';$('stare').classList.add('activ');
+    document.querySelectorAll('#proba button').forEach(function(b){b.disabled=true});
+    $('cod').hidden=true;
+    ceas=setInterval(function(){var d=Date.now()-start;$('stare-text').textContent='Înregistrez · '+sec(d)+' · trage NeoBee';if(d>=LIMITA)opreste()},100);
+  };
+  document.querySelectorAll('#poze button').forEach(function(b){
+    b.setAttribute('aria-pressed','false');
+    b.onclick=function(){
+      nb.poza(b.dataset.poza,b.dataset.oglinda==='1');
+      document.querySelectorAll('#poze button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    }});
+  deseneaza();
 })();
 </script>
 </body></html>

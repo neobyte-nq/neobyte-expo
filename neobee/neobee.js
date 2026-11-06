@@ -189,7 +189,8 @@
       const l = (S.limba || document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
       return Object.assign({}, m.fr, m[l]);
     };
-    const faImagine = nume => { img.src = S.baza + S.imagini[nume]; };
+    let imagineCurenta = '';
+    const faImagine = nume => { imagineCurenta = nume; img.src = S.baza + S.imagini[nume]; };
     faImagine(S.repaus);
 
     /* ---- pozitie ---- */
@@ -260,6 +261,7 @@
     let ceasuri = [], incheie = null;
     function anuleaza() {
       ceasuri.forEach(clearTimeout); ceasuri = [];
+      cancelAnimationFrame(rafId); rafId = 0;
       if (incheie) { const f = incheie; incheie = null; f(false); }
     }
     function aplica(p) {
@@ -316,6 +318,99 @@
       ]);
     }
 
+    /* ---- inregistrare si redare ----
+       Un traseu: { v:1, durata, puncte:[[ms, x, y]], poze:[[ms, imagine, oglinda]] }
+       x si y sunt centrul lui NeoBee, ca parte din scena (0–1), deci merge pe orice ecran. */
+    let inreg = null, rafId = 0;
+    const rot = v => Math.round(v * 1000) / 1000;
+    const acum = () => Math.round(performance.now() - inreg.start);
+    function centru() {
+      const r = scena(), a = albina.getBoundingClientRect();
+      return [rot((a.left + a.width / 2 - r.left) / r.width), rot((a.top + a.height / 2 - r.top) / r.height)];
+    }
+    function puneCentru(x, y) {
+      const r = scena();
+      pune(r.left + r.width * x - albina.offsetWidth / 2, r.top + r.height * y - albina.offsetHeight / 2);
+    }
+    function noteaza(fortat) {
+      const t = acum(), u = inreg.puncte[inreg.puncte.length - 1];
+      if (fortat || t - u[0] >= 40) inreg.puncte.push([t, ...centru()]);
+    }
+    function poza(nume, oglinda) {
+      albina.style.transform = '';
+      faImagine(nume);
+      stare(nume === 'zbor_spate' ? 'zbor' : 'mers');
+      albina.classList.toggle('nb-oglinda', !!oglinda);
+      if (inreg) inreg.poze.push([acum(), nume, oglinda ? 1 : 0]);
+    }
+    function inregistreaza() {
+      anuleaza();
+      albina.style.setProperty('--nb-durata', '0ms');
+      inreg = { start: performance.now(), puncte: [], poze: [] };
+      inreg.puncte.push([0, ...centru()]);
+      inreg.poze.push([0, imagineCurenta, albina.classList.contains('nb-oglinda') ? 1 : 0]);
+    }
+    function opresteInregistrarea() {
+      if (!inreg) return null;
+      noteaza(true);
+      const traseu = { v: 1, durata: acum(), puncte: inreg.puncte, poze: inreg.poze };
+      inreg = null;
+      stare('repaus'); faImagine(S.repaus);
+      return traseu;
+    }
+    /* Fara poze alese, imaginea urmeaza directia: profil in lateral, spate in sus, fata in jos. */
+    function pozaDupaDirectie(dir) {
+      if (dir === 'stai') { stare('repaus'); faImagine(S.repaus); }
+      else if (dir === 'sus') poza('back');
+      else if (dir === 'jos') poza('fata');
+      else poza('profil', dir === 'dreapta');
+    }
+    function reda(traseu) {
+      anuleaza();
+      const P = traseu && traseu.puncte;
+      if (!P || !P.length) return Promise.resolve(false);
+      const Z = traseu.poze || [], auto = Z.length <= 1;
+      albina.style.setProperty('--nb-durata', '0ms');
+      albina.style.transform = '';
+      mutat = true;
+      return new Promise(gata => {
+        incheie = gata;
+        const t0 = performance.now();
+        let i = 0, prev = null, ultima = '';
+        const pas = () => {
+          const t = performance.now() - t0;
+          while (i < P.length - 2 && P[i + 1][0] <= t) i++;
+          const a = P[i], b = P[Math.min(i + 1, P.length - 1)];
+          const k = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 1;
+          const x = a[1] + (b[1] - a[1]) * k, y = a[2] + (b[2] - a[2]) * k;
+          puneCentru(x, y);
+          if (auto) {
+            if (!prev) prev = { x, y, t };
+            else if (t - prev.t >= 80) {
+              const r = scena(), dx = (x - prev.x) * r.width, dy = (y - prev.y) * r.height;
+              const dir = Math.hypot(dx, dy) / (t - prev.t) < .05 ? 'stai'
+                : Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'dreapta' : 'stanga') : (dy < 0 ? 'sus' : 'jos');
+              if (dir !== ultima) { ultima = dir; pozaDupaDirectie(dir); }
+              prev = { x, y, t };
+            }
+          } else {
+            let z = null;
+            for (const q of Z) if (q[0] <= t) z = q;
+            const cheie = z ? z[1] + z[2] : '';
+            if (z && cheie !== ultima) { ultima = cheie; poza(z[1], z[2]); }
+          }
+          if (t >= (traseu.durata || P[P.length - 1][0])) {
+            rafId = 0; incheie = null;
+            stare('repaus'); faImagine(S.repaus);
+            gata(true);
+            return;
+          }
+          rafId = requestAnimationFrame(pas);
+        };
+        rafId = requestAnimationFrame(pas);
+      });
+    }
+
     /* ---- tragere ---- */
     let trag = null, faraClic = false;
     corp.addEventListener('pointerdown', e => {
@@ -335,11 +430,11 @@
         anuleaza();                    // tragerea anuleaza secventa pornita
         albina.classList.add('nb-trag');
         albina.style.setProperty('--nb-durata', '0ms');
-        stare('repaus');
-        faImagine(S.repaus);
+        if (!inreg) { stare('repaus'); faImagine(S.repaus); }
         mutat = true;
       }
       pune(trag.l + dx, trag.t + dy);
+      if (inreg) noteaza();
       e.preventDefault();
     });
     function gataTrag(e) {
@@ -413,6 +508,8 @@
 
     const api = {
       spune, inchide, intra, mergi, secventa, reia, sunet, stare, destroy,
+      inregistreaza, opresteInregistrarea, poza, reda,
+      seInregistreaza: () => !!inreg,
       seteazaLimba(l) { S.limba = l; corp.setAttribute('aria-label', limba().eticheta || 'NeoBee'); deseneazaSunet(); },
       albina, bula
     };
