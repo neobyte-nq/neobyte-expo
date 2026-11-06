@@ -4,150 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Joue avec NeoBee · NEOBYTE EXPO</title>
-<meta name="description" content="Fais bouger NeoBee, enregistre son trajet et regarde-le à nouveau. Sans IA, sans cookies.">
+<meta name="description" content="Déplace NeoBee avec les flèches, enregistre son trajet et regarde-le à nouveau. Sans IA, sans cookies.">
 <link rel="icon" href="neobyte-emblema.png">
 <style>
-/* Loc de joaca public: scena plina cu fabrica, un panou de joc in stanga sus. */
-:root{--navy:#03132a;--panou:#031e40e6;--linie:#62e8ff9c;--text:#fff;--stins:#b9d6e6;--aur:#ffce56;--rec:#ff4d5e;--buton:#0a2d57;--buton-sus:#124179;--font:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark}
+/* Loc de joaca: scena libera, cruce de sageti jos in stanga, o bara mica sus. Fara panou. */
+:root{--navy:#03132a;--sticla:#031e40d9;--linie:#62e8ff9c;--text:#fff;--stins:#b9d6e6;--aur:#ffce56;--rec:#ff4d5e;--buton-sus:#124179;--font:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--navy) url(background.png) center/cover no-repeat fixed;color:var(--text);font-family:var(--font);overflow:hidden}
-.panou{box-sizing:border-box;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));width:min(330px,calc(100vw - 32px));max-height:calc(100% - 300px);overflow:auto;display:grid;gap:12px;padding:14px 16px;background:var(--panou);border:1px solid var(--linie);border-radius:14px}
-.sus{display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{margin:0;font-size:17px;letter-spacing:.04em}h1 b{color:var(--aur)}
-p{margin:0;font-size:13px;line-height:1.45;color:var(--stins)}
-.rand{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-button,select{box-sizing:border-box;min-height:40px;width:100%;padding:8px 10px;border:1px solid var(--linie);border-radius:9px;background:var(--buton);color:var(--text);font:600 13px var(--font);cursor:pointer}
-select{width:auto;min-height:32px;padding:4px 8px}
-button:hover:not(:disabled){background:var(--buton-sus)}
-button:disabled{opacity:.4;cursor:default}
+body{margin:0;background:var(--navy) url(background.png) center/cover no-repeat fixed;color:var(--text);font-family:var(--font);overflow:hidden;-webkit-user-select:none;user-select:none}
+button,select,.inapoi{box-sizing:border-box;height:42px;min-width:42px;padding:0 12px;border:1px solid var(--linie);border-radius:999px;background:var(--sticla);color:var(--text);font:700 15px var(--font);cursor:pointer}
+button:hover:not(:disabled),.inapoi:hover{background:var(--buton-sus)}
+button:disabled{opacity:.35;cursor:default}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.eticheta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stins)}
-.rec{border-color:var(--rec);font-size:14px}
-.rec.activ{background:var(--rec);color:#fff}
-.stare{display:flex;align-items:center;gap:8px;min-height:20px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--stins)}
-.punct{width:10px;height:10px;border-radius:50%;background:var(--stins);flex:none}
-.stare.activ .punct{background:var(--rec);animation:clipeste 1s infinite}
-@keyframes clipeste{50%{opacity:.25}}
-.poze button[aria-pressed="true"]{border-color:var(--aur);color:var(--aur)}
-.lista{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.lista li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--linie);border-radius:9px}
-.lista li span{min-width:0;font-size:13px;font-variant-numeric:tabular-nums}
-.lista li button{min-height:32px;width:auto;padding:4px 10px}
-.gol{font-size:13px;color:var(--stins)}
-.inapoi{justify-self:start;padding:7px 13px;border:1px solid var(--aur);border-radius:999px;background:#03132acc;color:var(--aur);font-size:13px;font-weight:700;text-decoration:none}
-.inapoi:hover{background:var(--aur);color:var(--navy)}
-@media(max-width:650px){.panou{max-height:calc(100% - 290px);gap:8px;padding:10px 12px}.ascunde{display:none}}
-@media(prefers-reduced-motion:reduce){.stare.activ .punct{animation:none}}
+
+.bara{position:fixed;z-index:9002;top:calc(12px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;pointer-events:none}
+.bara>*{pointer-events:auto}
+.inapoi{display:inline-grid;place-items:center;border-color:var(--aur);color:var(--aur);text-decoration:none}
+.rec{display:inline-flex;align-items:center;gap:8px;border-color:var(--rec)}
+.rec .punct{width:12px;height:12px;border-radius:50%;background:var(--rec)}
+.rec.activ{background:var(--rec)}
+.rec.activ .punct{background:#fff;border-radius:2px;animation:clipeste 1s infinite}
+.ceas{min-width:0;font-size:13px;font-variant-numeric:tabular-nums;color:var(--stins);text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dreapta{margin-left:auto}
+select{padding:0 10px}
+@keyframes clipeste{50%{opacity:.3}}
+
+.pad{position:fixed;z-index:9002;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);touch-action:none}
+.pad button{width:56px;height:56px;min-width:0;padding:0;border-radius:0;font-size:22px;line-height:1;touch-action:none;-webkit-touch-callout:none}
+.pad .s-sus{grid-area:1/2;border-radius:14px 14px 0 0;border-bottom:0}
+.pad .s-jos{grid-area:3/2;border-radius:0 0 14px 14px;border-top:0}
+.pad .s-stanga{grid-area:2/1;border-radius:14px 0 0 14px;border-right:0}
+.pad .s-dreapta{grid-area:2/3;border-radius:0 14px 14px 0;border-left:0}
+.pad .s-zbor{grid-area:2/2;border-radius:0;font-size:20px}
+.pad button.apasat{background:var(--aur);color:var(--navy)}
+.pad .s-zbor[aria-pressed="true"]{background:#12d7ff;color:var(--navy)}
+@media(max-width:650px){
+  .pad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}
+  .pad button{width:50px;height:50px;font-size:20px}
+  .rec .txt{display:none}
+}
+@media(prefers-reduced-motion:reduce){.rec.activ .punct{animation:none}}
 </style>
 </head>
 <body>
-<section class="panou" aria-labelledby="titlu">
-  <div class="sus">
-    <h1 id="titlu"><b>NeoBee</b> · <span data-t="titlu">Joue avec moi</span></h1>
-    <select id="limba" aria-label="Langue"><option value="fr">FR</option><option value="en">EN</option><option value="ro">RO</option></select>
-  </div>
-  <p class="ascunde" data-t="ajutor">Appuie sur Enregistrer, puis fais glisser NeoBee sur l’écran. Change sa pose avec les boutons. Sans choix, elle se tourne toute seule.</p>
-  <button id="rec" class="rec" type="button">● Enregistrer</button>
-  <div class="stare" id="stare" aria-live="polite"><span class="punct"></span><span id="stare-text"></span></div>
-  <span class="eticheta" data-t="poze">Pose</span>
-  <div class="rand poze" id="poze">
-    <button type="button" data-poza="front" data-t="salut">Coucou</button>
-    <button type="button" data-poza="fata" data-t="fata">Face</button>
-    <button type="button" data-poza="back" data-t="spate">Dos</button>
-    <button type="button" data-poza="profil" data-oglinda="0" data-t="stanga">← Profil</button>
-    <button type="button" data-poza="profil" data-oglinda="1" data-t="dreapta">Profil →</button>
-    <button type="button" data-poza="zbor_spate" data-t="zbor">Vol</button>
-  </div>
-  <span class="eticheta" data-t="trasee">Mes trajets</span>
-  <ul class="lista" id="lista"></ul>
-  <a class="inapoi" href="index.html" data-t="inapoi">← Retour au hall</a>
-</section>
+<div class="bara">
+  <a class="inapoi" id="inapoi" href="index.html">←</a>
+  <button type="button" class="rec" id="rec"><span class="punct"></span><span class="txt"></span></button>
+  <button type="button" id="reda" disabled>▶</button>
+  <span class="ceas" id="ceas" role="status" aria-live="polite"></span>
+  <select id="limba" class="dreapta"><option value="fr">FR</option><option value="en">EN</option><option value="ro">RO</option></select>
+</div>
+
+<div class="pad" id="pad" role="group">
+  <button type="button" class="s-sus" data-dir="sus">▲</button>
+  <button type="button" class="s-stanga" data-dir="stanga">◀</button>
+  <button type="button" class="s-zbor" id="zbor" aria-pressed="false">✈</button>
+  <button type="button" class="s-dreapta" data-dir="dreapta">▶</button>
+  <button type="button" class="s-jos" data-dir="jos">▼</button>
+</div>
+
 <script src="neobee/neobee.js"></script>
 <script>
 (function(){
   var T={
-    fr:{titlu:'Joue avec moi',pagina:'Joue avec NeoBee',ajutor:'Appuie sur Enregistrer, puis fais glisser NeoBee sur l’écran. Change sa pose avec les boutons. Sans choix, elle se tourne toute seule.',
-      rec:'● Enregistrer',stop:'■ Arrêter',gata:'Prêt à enregistrer',inreg:'Enregistrement · {s} · fais glisser NeoBee',
-      salvat:'{n} enregistré. Appuie sur ▶ pour le revoir.',nimic:'Aucun mouvement. Fais glisser NeoBee pendant l’enregistrement.',
-      poze:'Pose',salut:'Coucou',fata:'Face',spate:'Dos',stanga:'← Profil',dreapta:'Profil →',zbor:'Vol',
-      trasee:'Mes trajets',gol:'Pas encore de trajet.',traseu:'Trajet',reda:'Revoir',sterge:'Supprimer',inapoi:'← Retour au hall',limba:'Langue'},
-    en:{titlu:'Play with me',pagina:'Play with NeoBee',ajutor:'Press Record, then drag NeoBee across the screen. Change her pose with the buttons. If you choose none, she turns by herself.',
-      rec:'● Record',stop:'■ Stop',gata:'Ready to record',inreg:'Recording · {s} · drag NeoBee',
-      salvat:'{n} saved. Press ▶ to watch it again.',nimic:'No movement. Drag NeoBee while recording.',
-      poze:'Pose',salut:'Wave',fata:'Front',spate:'Back',stanga:'← Side',dreapta:'Side →',zbor:'Fly',
-      trasee:'My routes',gol:'No routes yet.',traseu:'Route',reda:'Play',sterge:'Delete',inapoi:'← Back to the hall',limba:'Language'},
-    ro:{titlu:'Joacă-te cu mine',pagina:'Joacă-te cu NeoBee',ajutor:'Apasă Înregistrează, apoi trage NeoBee pe ecran. Schimbă-i poza din butoane. Dacă nu alegi, se întoarce singură.',
-      rec:'● Înregistrează',stop:'■ Oprește',gata:'Gata de înregistrare',inreg:'Înregistrez · {s} · trage NeoBee',
-      salvat:'{n} salvat. Apasă ▶ ca să-l revezi.',nimic:'Nicio mișcare. Trage NeoBee în timpul înregistrării.',
-      poze:'Poza',salut:'Salut',fata:'Față',spate:'Spate',stanga:'← Profil',dreapta:'Profil →',zbor:'Zbor',
-      trasee:'Traseele mele',gol:'Încă nu ai niciun traseu.',traseu:'Traseu',reda:'Redă',sterge:'Șterge',inapoi:'← Înapoi în hol',limba:'Limba'}
+    fr:{pagina:'Joue avec NeoBee',rec:'Enregistrer',stop:'Arrêter',reda:'Revoir le trajet',inapoi:'Retour au hall',limba:'Langue',pad:'Commandes',
+      sus:'Haut',jos:'Bas',stg:'Gauche',dr:'Droite',zbor:'Voler',inreg:'● {s}',salvat:'Trajet enregistré',nimic:'Bouge NeoBee pendant l’enregistrement'},
+    en:{pagina:'Play with NeoBee',rec:'Record',stop:'Stop',reda:'Watch the route',inapoi:'Back to the hall',limba:'Language',pad:'Controls',
+      sus:'Up',jos:'Down',stg:'Left',dr:'Right',zbor:'Fly',inreg:'● {s}',salvat:'Route saved',nimic:'Move NeoBee while recording'},
+    ro:{pagina:'Joacă-te cu NeoBee',rec:'Înregistrează',stop:'Oprește',reda:'Revezi traseul',inapoi:'Înapoi în hol',limba:'Limba',pad:'Comenzi',
+      sus:'Sus',jos:'Jos',stg:'Stânga',dr:'Dreapta',zbor:'Zboară',inreg:'● {s}',salvat:'Traseu salvat',nimic:'Mișc-o pe NeoBee în timpul înregistrării'}
   };
   var $=function(i){return document.getElementById(i)};
   function citeste(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function scrie(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   var lb=citeste('neobee-limba');if(!T[lb])lb='fr';
   var t=function(k,d){var s=T[lb][k];for(var x in d)s=s.split('{'+x+'}').join(d[x]);return s};
+  var eticheta=function(el,txt){el.setAttribute('aria-label',txt);el.title=txt};
 
   var nb=NeoBee.creeaza({limba:lb,
     laClic:function(n){if(!n.seInregistreaza())n.spune('joaca')},
     laDa:function(n){n.intra()},
-    laIntrare:function(n){location.href='index.html'}});
+    laIntrare:function(){location.href='index.html'}});
 
+  /* Traseele raman doar in acest browser; ▶ il reda pe ultimul. */
   var trasee=[];
   try{trasee=JSON.parse(citeste('neobee-trasee'))||[]}catch(e){trasee=[]}
-  function salveaza(){scrie('neobee-trasee',JSON.stringify(trasee))}
   var sec=function(ms){var s=(ms/1000).toFixed(1);return (lb==='en'?s:s.replace('.',','))+' s'};
-  var numeTraseu=function(tr){return t('traseu')+' '+tr.nr};
 
-  function deseneaza(){
-    var ul=$('lista');ul.innerHTML='';
-    if(!trasee.length){var g=document.createElement('li');g.className='gol';g.style.cssText='display:block;border:0;padding:0';g.textContent=t('gol');ul.appendChild(g);return}
-    trasee.forEach(function(tr,i){
-      var li=document.createElement('li'),s=document.createElement('span');
-      s.textContent=numeTraseu(tr)+' · '+sec(tr.traseu.durata);li.appendChild(s);
-      [['▶',t('reda'),function(){if(!nb.seInregistreaza())nb.reda(tr.traseu)}],
-       ['✕',t('sterge'),function(){trasee.splice(i,1);salveaza();deseneaza()}]
-      ].forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b[0];x.title=b[1]+' · '+numeTraseu(tr);x.setAttribute('aria-label',x.title);x.onclick=b[2];li.appendChild(x)});
-      ul.appendChild(li)});
-  }
   function traduce(){
-    document.documentElement.lang=lb;$('limba').value=lb;$('limba').setAttribute('aria-label',t('limba'));
-    document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});
-    $('rec').textContent=nb.seInregistreaza()?t('stop'):t('rec');
-    if(!nb.seInregistreaza())$('stare-text').textContent=t('gata');
+    document.documentElement.lang=lb;$('limba').value=lb;eticheta($('limba'),t('limba'));
     document.title=t('pagina')+' · NEOBYTE EXPO';
-    deseneaza();
+    eticheta($('inapoi'),t('inapoi'));eticheta($('reda'),t('reda'));eticheta($('pad'),t('pad'));eticheta($('zbor'),t('zbor'));
+    var et={sus:'sus',jos:'jos',stanga:'stg',dreapta:'dr'};
+    document.querySelectorAll('#pad [data-dir]').forEach(function(b){eticheta(b,t(et[b.dataset.dir]))});
+    var r=nb.seInregistreaza();$('rec').querySelector('.txt').textContent=r?t('stop'):t('rec');eticheta($('rec'),r?t('stop'):t('rec'));
+    $('reda').disabled=!trasee.length||r;
   }
 
-  var ceas=null,start=0,LIMITA=60000;
+  var ceas=null,start=0,LIMITA=60000,tCeas=null;
+  function mesaj(m){$('ceas').textContent=m;clearTimeout(tCeas);tCeas=setTimeout(function(){if(!nb.seInregistreaza())$('ceas').textContent=''},3000)}
   function opreste(){
     clearInterval(ceas);
     var tr=nb.opresteInregistrarea();
-    $('rec').classList.remove('activ');$('rec').textContent=t('rec');$('stare').classList.remove('activ');
-    document.querySelectorAll('#poze button').forEach(function(b){b.setAttribute('aria-pressed','false')});
+    $('rec').classList.remove('activ');
     var p0=tr&&tr.puncte[0];
     if(tr&&(tr.poze.length>1||tr.puncte.some(function(q){return q[1]!==p0[1]||q[2]!==p0[2]}))){
       var n=1;trasee.forEach(function(x){if(x.nr>=n)n=x.nr+1});
-      var nou={nr:n,traseu:tr};trasee.unshift(nou);trasee=trasee.slice(0,10);salveaza();deseneaza();
-      $('stare-text').textContent=t('salvat',{n:numeTraseu(nou)});
-    }else $('stare-text').textContent=t('nimic');
+      trasee.unshift({nr:n,traseu:tr});trasee=trasee.slice(0,10);scrie('neobee-trasee',JSON.stringify(trasee));
+      mesaj(t('salvat')+' · '+sec(tr.durata));
+    }else mesaj(t('nimic'));
+    traduce();
   }
   $('rec').onclick=function(){
     if(nb.seInregistreaza()){opreste();return}
     nb.inchide();nb.inregistreaza();start=Date.now();
-    $('rec').classList.add('activ');$('rec').textContent=t('stop');$('stare').classList.add('activ');
-    ceas=setInterval(function(){var d=Date.now()-start;$('stare-text').textContent=t('inreg',{s:sec(d)});if(d>=LIMITA)opreste()},100);
+    $('rec').classList.add('activ');traduce();
+    ceas=setInterval(function(){var d=Date.now()-start;$('ceas').textContent=t('inreg',{s:sec(d)});if(d>=LIMITA)opreste()},100);
   };
-  document.querySelectorAll('#poze button').forEach(function(b){
-    b.setAttribute('aria-pressed','false');
-    b.onclick=function(){
-      nb.poza(b.dataset.poza,b.dataset.oglinda==='1');
-      if(!nb.seInregistreaza())setTimeout(function(){if(!nb.seInregistreaza()){nb.poza('front');nb.stare('repaus')}},1500);
-      document.querySelectorAll('#poze button').forEach(function(x){x.setAttribute('aria-pressed',String(nb.seInregistreaza()&&x===b))});
-    }});
-  $('limba').onchange=function(e){lb=e.target.value;scrie('neobee-limba',lb);nb.seteazaLimba(lb);traduce();nb.spune('joaca')};
+  $('reda').onclick=function(){if(trasee.length&&!nb.seInregistreaza()){nb.inchide();nb.reda(trasee[0].traseu)}};
 
+  /* Crucea de sageti: tii apasat si NeoBee merge; poza urmeaza directia. Pe telefon o poti si trage cu degetul. */
+  var tin={},raf=0,ultima='',tAnt=0,zbor=false,VITEZA=260;
+  function poza(dir){
+    if(zbor)nb.poza('zbor_spate');
+    else if(dir==='sus')nb.poza('back');
+    else if(dir==='jos')nb.poza('fata');
+    else nb.poza('profil',dir==='dreapta');
+  }
+  function bucla(now){
+    var dx=(tin.dreapta?1:0)-(tin.stanga?1:0),dy=(tin.jos?1:0)-(tin.sus?1:0);
+    if(!dx&&!dy){raf=0;ultima='';nb.poza('front');nb.stare('repaus');return}
+    var dt=Math.min(.05,(now-(tAnt||now))/1000);tAnt=now;
+    var dir=dx?(dx>0?'dreapta':'stanga'):(dy>0?'jos':'sus'),cheie=dir+zbor;
+    if(cheie!==ultima){ultima=cheie;poza(dir)}
+    var v=VITEZA*(zbor?1.6:1)*dt,k=dx&&dy?.7071:1;
+    if(dt)nb.muta(dx*v*k,dy*v*k);
+    raf=requestAnimationFrame(bucla);
+  }
+  function apasa(dir,da){
+    tin[dir]=da;
+    var b=document.querySelector('#pad [data-dir="'+dir+'"]');if(b)b.classList.toggle('apasat',da);
+    if(da&&!raf){nb.inchide();tAnt=0;raf=requestAnimationFrame(bucla)}
+  }
+  document.querySelectorAll('#pad [data-dir]').forEach(function(b){
+    var d=b.dataset.dir;
+    b.addEventListener('pointerdown',function(e){e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}apasa(d,true)});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){b.addEventListener(ev,function(){if(tin[d])apasa(d,false)})});
+    b.addEventListener('contextmenu',function(e){e.preventDefault()});
+  });
+  $('zbor').onclick=function(){zbor=!zbor;$('zbor').setAttribute('aria-pressed',String(zbor));ultima=''};
+  var TASTE={ArrowUp:'sus',ArrowDown:'jos',ArrowLeft:'stanga',ArrowRight:'dreapta',w:'sus',z:'sus',s:'jos',a:'stanga',q:'stanga',d:'dreapta'};
+  var tasta=function(e){return TASTE[e.key]||TASTE[(e.key||'').toLowerCase()]};
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+    var d=tasta(e);if(d){e.preventDefault();if(!tin[d])apasa(d,true)}
+  });
+  document.addEventListener('keyup',function(e){var d=tasta(e);if(d&&tin[d])apasa(d,false)});
+  addEventListener('blur',function(){Object.keys(tin).forEach(function(d){if(tin[d])apasa(d,false)})});
+
+  $('limba').onchange=function(e){lb=e.target.value;scrie('neobee-limba',lb);nb.seteazaLimba(lb);traduce();nb.spune('joaca')};
   traduce();
   nb.spune('joaca');
 })();

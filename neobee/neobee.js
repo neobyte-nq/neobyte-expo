@@ -553,6 +553,16 @@
     const api = {
       spune, inchide, intra, mergi, secventa, reia, sunet, stare, destroy,
       inregistreaza, opresteInregistrarea, poza, reda, intoarce,
+      /* Muta NeoBee cu dx, dy pixeli (sagetile de joc); se noteaza si in inregistrare. */
+      muta(dx, dy) {
+        anuleaza();
+        const a = albina.getBoundingClientRect();
+        albina.style.setProperty('--nb-durata', '0ms');
+        albina.style.transform = '';
+        mutat = true;
+        pune(a.left + dx, a.top + dy);
+        if (inreg) noteaza();
+      },
       seInregistreaza: () => !!inreg,
       seteazaLimba(l) { S.limba = l; corp.setAttribute('aria-label', limba().eticheta || 'NeoBee'); deseneazaSunet(); },
       albina, bula

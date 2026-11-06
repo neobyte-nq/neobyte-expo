@@ -14,4 +14,6 @@ Pozitiile sunt in procente din ecran, deci traseul merge si pe telefon. Fara poz
 - La intrebare apar butoanele Da / Nu. Da: merge inainte spre poarta (secventa de intrare). Nu: se intoarce cu spatele, revine in coltul ei si spune „Bine, poate altă dată!”.
 
 ## Loc de joaca public: neobee-joaca.html
-Pentru vizitatori, in franceza la pornire (EN si RO de ales). Fara „Copiaza”. In hol: butonul „🐝 Jouer” langa „Accueil” (pe telefon raman doar iconitele).
+Fara panou: cruce de sageti jos in stanga (✈ in mijloc = zbor), tastele ↑↓←→ / WASD / ZQSD, tragere cu degetul pe telefon.
+Bara sus: ← hol, ● inregistreaza, ▶ reda ultimul traseu, limba (FR la pornire). In hol: „🐝 Jouer” langa „Accueil”.
+API nou: nb.muta(dx, dy) in pixeli.
