@@ -72,7 +72,7 @@ body.sfarsit .urmeaza{display:none}body.sfarsit .final{display:flex}
 const STATII=[
  {x:84,y:78,m:1,nume:'Arrivée',text:'Nous voici sur l’île AURORA ! Ce pont de lumière relie les citadelles au-dessus des nuages. Suivez-moi !'},
  {x:56,y:72,m:.85,nume:'Pont de lumière',text:'Le pont de lumière : chaque arche s’allume quand on passe. Ici, on voyage sans traces et sans cookies.'},
- {x:22,y:56,m:.66,nume:'Le virage',text:'Regardez les vaisseaux dans le ciel : ce sont les messagers de l’île. Et ces silhouettes lumineuses ? Les avatars des visiteurs : cliquez sur eux pour leur parler !'},
+ {x:22,y:56,m:.66,nume:'Le virage',text:'Regardez les vaisseaux dans le ciel : ce sont les messagers de l’île.'},
  {x:31,y:47,m:.52,nume:'Château AURORA',text:'Le Château AURORA ! La porte holographique s’ouvre au bout du pont : cliquez dessus pour entrer dans le hall du château.'},
  {x:44,y:37,m:.42,nume:'Observatoire',text:'L’Observatoire, au-dessus des nuages. Le voyage s’arrête ici pour l’instant… On retourne au hall ou on continue en 3D ?',zbor:true}
 ];
@@ -98,11 +98,7 @@ urm.addEventListener('click',urmator);bee.addEventListener('click',urmator);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!/^(A|BUTTON)$/.test(document.activeElement.tagName)){e.preventDefault();urmator()}});
 addEventListener('resize',()=>{marime();if(pas>=0)pune(STATII[pas])});
 /* DECOR: avatare holografice (originale, desenate in cod), lumini, firma */
-const AVATARE=[
- {x:71,y:75,m:.8,c:'#5ee9ff',d:'0s',nume:'Léa',text:'Bonjour ! Mon avatar m’appartient : mes données restent à moi.'},
- {x:40,y:66,m:.68,c:'#c99bff',d:'1.2s',nume:'Tom',text:'Je visite AURORA depuis Toulouse. Ici, personne ne me suit à la trace !'},
- {x:32,y:50,m:.5,c:'#ffcf5a',d:'.6s',nume:'Ana',text:'J’apprends la sécurité en ligne avec NeoBee. C’est mon troisième voyage !'},
- {x:52,y:38,m:.38,c:'#6bff91',d:'2s',nume:'Kai',text:'Je prépare ma propre salle à l’Observatoire. Bientôt dans EXPO !'}];
+const AVATARE=[];/* 09.11: formele umane de pe pod scoase la cererea lui Aurel */
 const svgAvatar=(c,i)=>`<svg viewBox="0 0 60 120" aria-hidden="true"><defs><linearGradient id="ag${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity=".25"/></linearGradient></defs><ellipse cx="30" cy="114" rx="22" ry="5" fill="none" stroke="${c}" stroke-width="2" opacity=".8"/><ellipse cx="30" cy="114" rx="12" ry="2.5" fill="${c}" opacity=".5"/><circle cx="30" cy="20" r="12" fill="url(#ag${i})" stroke="#fff" stroke-opacity=".6"/><path d="M13 48c0-9 7-15 17-15s17 6 17 15l3 34H44l-2 28H18l-2-28H10z" fill="url(#ag${i})" stroke="#fff" stroke-opacity=".5"/><path d="M14 56h32M14 70h32M15 84h30M17 98h26" stroke="#fff" stroke-opacity=".25"/></svg>`;
 const avs=AVATARE.map((a,i)=>{const b=document.createElement('button');b.className='avatar';b.style.left=a.x+'%';b.style.top=a.y+'%';b.style.setProperty('--c',a.c);b.style.setProperty('--d',a.d);b.setAttribute('aria-label','Avatar '+a.nume);b.innerHTML=svgAvatar(a.c,i)+'<span class="eticheta">'+a.nume+'</span>';
  b.addEventListener('click',()=>{if(merge)return;avs.forEach(x=>x.classList.remove('vorbeste'));b.classList.add('vorbeste');mesaj.innerHTML='<strong style="color:'+a.c+'">Avatar '+a.nume+' :</strong> '+a.text});scena.appendChild(b);return b});
