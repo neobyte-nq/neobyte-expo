@@ -47,12 +47,13 @@
 @media(max-width:650px){.logo{white-space:nowrap;letter-spacing:.06em}.logo span{font-size:.42em!important}}
 @media(max-width:380px){.logo span{display:none}}
 /* Portal AURORA langa meniurile CREATION / EDUCATION / INNOVATION: duce pe insula AURORA */
-.arcada{position:absolute;z-index:7;top:52%;left:max(8px,calc(50% - min(500px,39.5vw) - 14px - clamp(104px,9.5vw,170px)));transform:translateY(-50%);width:clamp(104px,9.5vw,170px);height:clamp(160px,27vh,280px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding:0 4px 14px;text-align:center;text-decoration:none;color:#fff;border:2px solid #c99bff;border-radius:50% 50% 14px 14px/34% 34% 14px 14px;background:url('arcada-continua.jpg') 34% center/cover no-repeat;box-shadow:0 0 22px #b77dff88,inset 0 0 26px #1a0b3f;overflow:hidden;transition:transform .25s,box-shadow .25s;animation:arcadaPuls 3s ease-in-out infinite}
+/* 09.11: arcada mutata in dreapta, in spatele lui NeoBee (mai sus = mai departe) */
+.arcada{position:absolute;z-index:7;top:auto;bottom:39%;left:auto;right:max(8px,7%);transform:none;width:clamp(88px,8vw,140px);height:clamp(130px,22vh,230px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding:0 4px 14px;text-align:center;text-decoration:none;color:#fff;border:2px solid #c99bff;border-radius:50% 50% 14px 14px/34% 34% 14px 14px;background:url('arcada-continua.jpg') 34% center/cover no-repeat;box-shadow:0 0 22px #b77dff88,inset 0 0 26px #1a0b3f;overflow:hidden;transition:transform .25s,box-shadow .25s;animation:arcadaPuls 3s ease-in-out infinite}
 .arcada:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#e9f9ff55,transparent 45%),linear-gradient(transparent 40%,#0a0624dd);pointer-events:none;animation:vartej 6s linear infinite}
 .arcada .simbol{position:relative;font-size:clamp(22px,2.6vw,34px);color:#e9d6ff;filter:drop-shadow(0 0 10px #c99bff)}
 .arcada span{position:relative;font-weight:900;letter-spacing:.06em;font-size:clamp(12px,1.3vw,17px);color:#ffe7a0;text-shadow:0 0 10px #000,0 0 14px #ffbd37}
 .arcada small{position:relative;font-size:10px;color:#e7dcff;text-shadow:0 0 6px #000}
-.arcada:hover,.arcada:focus-visible{transform:translateY(calc(-50% - 10px));box-shadow:0 0 50px #d9b8ff,inset 0 0 20px #1a0b3f}
+.arcada:hover,.arcada:focus-visible{transform:translateY(-10px);box-shadow:0 0 50px #d9b8ff,inset 0 0 20px #1a0b3f}
 .arcada:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @keyframes arcadaPuls{50%{box-shadow:0 0 42px #c99bffcc,inset 0 0 26px #1a0b3f}}@keyframes vartej{50%{opacity:.55}}
 @media(max-width:650px){.arcada{left:50%;top:calc(49% + 82px);transform:translateX(-50%);width:112px;height:128px;padding-bottom:8px}.arcada:hover,.arcada:focus-visible{transform:translateX(-50%) translateY(-6px)}.arcada small{display:none}.arcada .simbol{font-size:20px}.arcada span{font-size:12px}}
