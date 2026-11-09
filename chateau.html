@@ -1,0 +1,73 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Château AURORA · NEOBYTE EXPO</title>
+<link rel="preload" as="image" href="chateau-hall.jpg">
+<style>
+/* Chateau AURORA: holul (poza 1) + salile 3, 4, 5. Doar lumina si iluzia de volum, fara 3D. */
+:root{--gold:#ffce56;--blue:#6fe8ff;--night:#020b18;--glass:#031c3dcc;--text:#eef6ff;--muted:#a9c3dc}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--night);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.scena{position:fixed;inset:-3%;background:var(--night) center/cover no-repeat;opacity:0;transition:opacity .8s ease,transform 5s ease;transform:scale(1.04);will-change:transform}
+.scena.on{opacity:1;transform:scale(1)}
+.lumina{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--lx,50%) var(--ly,40%),rgba(140,220,255,.26),rgba(140,220,255,0) 38%)}
+.raze{position:fixed;inset:-20%;pointer-events:none;mix-blend-mode:screen;opacity:.16;background:repeating-conic-gradient(from 200deg at 50% -10%,rgba(255,230,170,.2) 0deg 3deg,rgba(255,230,170,0) 3deg 11deg)}
+.umbra{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px rgba(2,6,20,.55);background:linear-gradient(180deg,rgba(2,11,24,.45),transparent 22%,transparent 72%,rgba(2,11,24,.6))}
+@media (prefers-reduced-motion:no-preference){.raze{animation:leagan 14s ease-in-out infinite alternate}}
+@keyframes leagan{to{transform:rotate(4deg)}}
+.sus{position:fixed;z-index:8;top:0;left:0;right:0;display:flex;justify-content:flex-end;gap:8px;padding:16px clamp(14px,3vw,40px)}
+.pastila{padding:8px 14px;border:1px solid #7de7ff;border-radius:999px;background:#03132acc;color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+.pastila.acasa{border-color:var(--gold);color:var(--gold)}.pastila:hover{background:#0c3d6e}
+.pastila:focus-visible,.holo:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.titlu{position:fixed;z-index:7;top:64px;left:0;right:0;text-align:center;pointer-events:none}
+.titlu h1{margin:0;font-size:clamp(20px,3vw,34px);letter-spacing:.06em;color:var(--gold);text-shadow:0 0 18px #ffbd3788,0 2px 10px #000}
+.titlu p{margin:4px 0 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#bfe9ff;text-shadow:0 2px 8px #000}
+.holos{position:fixed;z-index:9;left:0;right:0;bottom:calc(68px + 5%);display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(10px,2.4vw,28px);padding:0 16px;pointer-events:none}
+.holo{pointer-events:auto;text-decoration:none;position:relative;width:clamp(104px,13vw,170px);aspect-ratio:4/3;display:grid;place-items:center;align-content:center;gap:6px;cursor:pointer;color:#e9fbff;font:800 clamp(12px,1.3vw,15px) inherit;font-family:inherit;letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(180deg,rgba(40,140,220,.38),rgba(10,40,90,.55));border:1.5px solid #7fe3ff;border-radius:12px;box-shadow:0 0 22px rgba(95,216,255,.55),inset 0 0 22px rgba(95,216,255,.35);backdrop-filter:blur(3px);transition:transform .25s,box-shadow .25s}
+.holo::after{content:"";position:absolute;left:12%;right:12%;bottom:-16px;height:12px;border-radius:50%;background:radial-gradient(ellipse,rgba(95,216,255,.7),rgba(95,216,255,0) 70%)}
+.holo svg{width:clamp(26px,3vw,38px);height:auto;stroke:#bdf0ff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #5fd8ff)}
+.holo small{font-weight:400;font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.holo:hover,.holo:focus-visible{transform:translateY(-6px);box-shadow:0 0 40px rgba(95,216,255,.9),inset 0 0 30px rgba(95,216,255,.5)}
+@media (prefers-reduced-motion:no-preference){.holo{animation:pluteste 3.2s ease-in-out infinite}.holo:nth-child(2){animation-delay:.5s}.holo:nth-child(3){animation-delay:1s}}
+@keyframes pluteste{50%{translate:0 -5px}}
+.neobyte-ticker{position:fixed;bottom:0;left:0;right:0;height:68px;display:flex;background:#071625ef;border-top:1px solid #3d6d83;align-items:center;overflow:hidden;z-index:110;color:#fff;pointer-events:none}
+.neobyte-ticker .em{flex-shrink:0;height:46px;width:auto;margin:0 10px 0 12px;filter:drop-shadow(0 0 6px #ffb73555)}
+.neobyte-ticker .live{height:100%;z-index:1;flex-shrink:0;display:flex;align-items:center;background:#a51d2d;padding:0 17px;font-size:19px;font-weight:800;letter-spacing:.08em}
+.neobyte-ticker .track{flex:1;overflow:hidden;white-space:nowrap}
+.neobyte-ticker .moving{display:inline-block;padding-left:100%;white-space:nowrap;animation:defilare 40s linear infinite;color:#e4f4fb;font-size:22px}
+@keyframes defilare{to{transform:translateX(-100%)}}
+@media (max-width:640px){.neobyte-ticker{height:58px}.neobyte-ticker .em{height:36px;margin:0 6px 0 8px}.neobyte-ticker .live{padding:0 9px;font-size:12px}.neobyte-ticker .moving{font-size:16px}.holos{bottom:calc(58px + 3%)}.holo{flex:1 1 40%;max-width:160px}.pastila .txt{display:none}.titlu{top:58px}}
+@media (prefers-reduced-motion:reduce){.neobyte-ticker .moving{animation-duration:90s}}
+</style></head><body>
+<div class="scena" id="sA"></div><div class="scena" id="sB"></div>
+<div class="raze" aria-hidden="true"></div><div class="lumina" id="lumina" aria-hidden="true"></div><div class="umbra" aria-hidden="true"></div>
+<header class="sus"><a class="pastila" id="inapoi" href="insula.html">← <span class="txt">Île AURORA</span></a><a class="pastila acasa" href="https://www.neobyte.fr/" aria-label="Accueil : retour au portail NEOBYTE">🏠 <span class="txt">Accueil</span></a></header>
+<nav class="holos" id="holos" aria-label="Salles du château"></nav>
+<div class="neobyte-ticker" aria-label="NEOBYTE LIVE — actualités"><img class="em" src="neobyte-emblema.png" alt="" width="360" height="360"><div class="live">● NEOBYTE LIVE</div><div class="track"><div class="moving">✨ NOUVEAU : le Château AURORA ouvre ses portes   •   🔬 Laboratoire, Bio-science et Science à explorer   •   🌉 Le pont de lumière pulse à nouveau   •   🔐 Sans cookies, sans traçage   •   Merci de votre visite !   •   </div></div></div>
+<script>
+(()=>{'use strict';
+const ICON={
+ hall:'<svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M10 21v-6h4v6"/></svg>',
+ laboratoire:'<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/></svg>',
+ bioscience:'<svg viewBox="0 0 24 24"><path d="M12 21c-5-3-7-7-7-11a7 7 0 0 1 14 0c0 4-2 8-7 11z"/><path d="M12 21V9"/><path d="M12 13l3-3M12 16l-3-3"/></svg>',
+ science:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg>'};
+const SALI={
+ hall:{img:'chateau-hall.jpg',nume:'Château AURORA',sub:'Salle de la Connaissance',buton:['Hall du château','retour'],holo:['laboratoire','bioscience','science']},
+ laboratoire:{img:'salle-laboratoire.jpg',nume:'Laboratoire',sub:'Salle 3 · expériences',buton:['Laboratoire','salle 3'],holo:['hall','bioscience','science']},
+ bioscience:{img:'salle-bioscience.jpg',nume:'Bio-science',sub:'Salle 4 · le vivant en hologrammes',buton:['Bio-science','salle 4'],holo:['hall','laboratoire','science']},
+ science:{img:'salle-science.jpg',nume:'Science',sub:'Salle 5 · la balance et les anneaux de lumière',buton:['Science','salle 5'],holo:['hall','laboratoire','bioscience']}};
+for(const s of Object.values(SALI)){const i=new Image();i.src=s.img}
+const $=id=>document.getElementById(id),A=$('sA'),B=$('sB');let fata=A;
+function arata(id){
+ if(!SALI[id])id='hall';const s=SALI[id],spate=fata===A?B:A;
+ spate.style.backgroundImage=`url("${s.img}")`;spate.classList.add('on');fata.classList.remove('on');fata=spate;
+ document.title=s.nume+' · NEOBYTE EXPO';
+ const h=$('holos');h.innerHTML='';
+ s.holo.forEach(g=>{const b=document.createElement('a');b.className='holo';b.href='#'+g;b.id='holo-'+g;
+  b.innerHTML=ICON[g]+SALI[g].buton[0]+'<small>'+SALI[g].buton[1]+'</small>';h.appendChild(b)});
+}
+const linistit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('pointermove',e=>{if(linistit)return;const px=e.clientX/innerWidth,py=e.clientY/innerHeight,dx=px-.5,dy=py-.5;
+ [A,B].forEach(el=>el.style.translate=`${-dx*24}px ${-dy*16}px`);
+ const L=$('lumina');L.style.setProperty('--lx',px*100+'%');L.style.setProperty('--ly',py*100+'%')});
+addEventListener('hashchange',()=>arata(location.hash.slice(1)));
+arata(location.hash.slice(1)||'hall');
+})();
+</script></body></html>
