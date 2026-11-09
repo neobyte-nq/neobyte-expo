@@ -44,6 +44,15 @@ body.sfarsit .urmeaza{display:none}body.sfarsit .final{display:flex}
 @keyframes lumina{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(var(--dx,20px),-26px);opacity:1}}
 .firma{position:absolute;z-index:1;transform:translate(-50%,-50%);padding:4px 12px;border:1px solid #9fefff;border-radius:8px;background:linear-gradient(#0a3c6a55,#04182f88);color:#dffbff;font-weight:900;letter-spacing:.3em;font-size:clamp(10px,1vw,15px);text-shadow:0 0 8px #5ee9ff;box-shadow:0 0 18px #5ee9ff66;pointer-events:none;animation:avPalpaie 6s steps(1) infinite}
 @media(prefers-reduced-motion:reduce){.avatar svg,.lumina,.firma{animation:none}}
+.neobyte-ticker{position:fixed;bottom:0;left:0;right:0;height:68px;display:flex;background:#071625ef;border-top:1px solid #3d6d83;align-items:center;overflow:hidden;z-index:110;color:#fff;pointer-events:none}
+.neobyte-ticker .em{flex-shrink:0;height:46px;width:auto;margin:0 10px 0 12px;filter:drop-shadow(0 0 6px #ffb73555)}
+.neobyte-ticker .live{height:100%;z-index:1;flex-shrink:0;display:flex;align-items:center;background:#a51d2d;padding:0 17px;font-size:19px;font-weight:800;letter-spacing:.08em}
+.neobyte-ticker .track{flex:1;overflow:hidden;white-space:nowrap}
+.neobyte-ticker .moving{display:inline-block;padding-left:100%;white-space:nowrap;animation:nbDefilare 40s linear infinite;color:#e4f4fb;font-size:22px}
+@keyframes nbDefilare{to{transform:translateX(-100%)}}
+.jos{bottom:calc(68px + 12px)!important}
+@media (max-width:640px){.neobyte-ticker{height:58px}.neobyte-ticker .em{height:36px;margin:0 6px 0 8px}.neobyte-ticker .live{padding:0 9px;font-size:12px}.neobyte-ticker .moving{font-size:16px}.jos{bottom:calc(58px + 8px)!important}}
+@media (prefers-reduced-motion:reduce){.neobyte-ticker .moving{animation-duration:90s}}
 .pod-lumina{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;z-index:2}
 .pod-lumina .aura{fill:none;stroke:#3fc8ff;stroke-width:18;stroke-linecap:round;opacity:.35}
 .pod-lumina .puls{fill:none;stroke:#bdf0ff;stroke-width:9;stroke-linecap:round;stroke-dasharray:140 1900;stroke-dashoffset:2040}
@@ -66,6 +75,7 @@ body.sfarsit .urmeaza{display:none}body.sfarsit .final{display:flex}
  <div class="rand"><div class="statii" id="statii" role="group" aria-label="Étapes du voyage"></div><button class="urmeaza" id="urmeaza">Suivre NeoBee ›</button>
  <div class="final"><a class="al" href="index.html#hol">← Retour au hall</a><a href="https://expo3d.neobyte.fr/">Voyage en 3D ›</a></div></div>
 </div>
+<div class="neobyte-ticker" aria-label="NEOBYTE LIVE — actualités"><img class="em" src="neobyte-emblema.png" alt="" width="360" height="360"><div class="live">● NEOBYTE LIVE</div><div class="track"><div class="moving">✨ NOUVEAU : le Château AURORA ouvre ses portes   •   🌉 Le pont de lumière pulse à nouveau   •   🔬 Laboratoire, Bio-science et Science à explorer   •   🔐 Sans cookies, sans traçage   •   Merci de votre visite !   •   </div></div></div>
 <script>
 (()=>{'use strict';
 /* Puncte pe imagine (procente din latime / inaltime) si marimea lui NeoBee in fiecare loc (perspectiva) */
