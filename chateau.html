@@ -4,6 +4,13 @@
 /* Chateau AURORA: holul (poza 1) + salile 3, 4, 5. Doar lumina si iluzia de volum, fara 3D. */
 :root{--gold:#ffce56;--blue:#6fe8ff;--night:#020b18;--glass:#031c3dcc;--text:#eef6ff;--muted:#a9c3dc}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--night);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.harta{position:fixed;left:0;top:0;background:var(--night) center/100% 100% no-repeat;opacity:0;transition:opacity .8s ease;will-change:transform;--u:1px}
+.harta.on{opacity:1}
+.harta .t{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;text-align:center;line-height:1.1}
+.harta .titlu-c{font:700 calc(var(--u)*34) Georgia,"Times New Roman",serif;letter-spacing:.05em;color:#ffd77a;text-shadow:0 0 calc(var(--u)*10) #ffb43788,0 calc(var(--u)*2) calc(var(--u)*3) #3a2200}
+.harta .sub-c{font:600 calc(var(--u)*19) system-ui,sans-serif;color:#f4ecd8;text-shadow:0 0 calc(var(--u)*6) #000a}
+.harta .pan{font:800 calc(var(--u)*var(--f,14)) system-ui,sans-serif;letter-spacing:.02em;color:#f2fbff;text-shadow:0 0 calc(var(--u)*6) #5fd8ff,0 0 calc(var(--u)*2) #003}
+.harta .men{font:700 calc(var(--u)*15) system-ui,sans-serif;color:#fff;text-shadow:0 0 calc(var(--u)*4) #000}
 .scena{position:fixed;inset:-3%;background:var(--night) center/cover no-repeat;opacity:0;transition:opacity .8s ease,transform 5s ease;transform:scale(1.04);will-change:transform}
 .scena.on{opacity:1;transform:scale(1)}
 .lumina{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--lx,50%) var(--ly,40%),rgba(140,220,255,.26),rgba(140,220,255,0) 38%)}
@@ -37,6 +44,7 @@
 @media (prefers-reduced-motion:reduce){.neobyte-ticker .moving{animation-duration:90s}}
 </style></head><body>
 <div class="scena" id="sA"></div><div class="scena" id="sB"></div>
+<div class="harta" id="harta" aria-hidden="true"></div>
 <div class="raze" aria-hidden="true"></div><div class="lumina" id="lumina" aria-hidden="true"></div><div class="umbra" aria-hidden="true"></div>
 <header class="sus"><a class="pastila" id="inapoi" href="insula.html">← <span class="txt">Île AURORA</span></a><a class="pastila acasa" href="https://www.neobyte.fr/" aria-label="Accueil : retour au portail NEOBYTE">🏠 <span class="txt">Accueil</span></a></header>
 <nav class="holos" id="holos" aria-label="Salles du château"></nav>
@@ -55,9 +63,25 @@ const SALI={
  science:{img:'salle-science.jpg',nume:'Science',sub:'Salle 5 · la balance et les anneaux de lumière',buton:['Science','salle 5'],holo:['hall','laboratoire','bioscience']}};
 for(const s of Object.values(SALI)){const i=new Image();i.src=s.img}
 const $=id=>document.getElementById(id),A=$('sA'),B=$('sB');let fata=A;
+/* Textele din poza 1 (sterse din imagine) puse deasupra, in limba paginii: ?lang=fr|ro|en, altfel <html lang> */
+const LIMBI={
+ fr:{titlu:'CHÂTEAU AURORA',sub:'Salle de la Connaissance',vie:'VIE',tech:'TECHNOLOGIE',univ:'UNIVERS',energ:'ÉNERGIE',m:['Accueil (FABRIKQ)','Explorer l’île','Expériences','Jeux (Quest)','Découvrir','Collaborer']},
+ ro:{titlu:'CASTELUL AURORA',sub:'Sala Cunoașterii',vie:'VIAȚĂ',tech:'TEHNOLOGIE',univ:'UNIVERS',energ:'ENERGIE',m:['Acasă (FABRIKQ)','Explorează insula','Experimente','Jocuri (Quest)','Descoperă','Colaborează']},
+ en:{titlu:'AURORA CASTLE',sub:'Hall of Knowledge',vie:'LIFE',tech:'TECHNOLOGY',univ:'UNIVERSE',energ:'ENERGY',m:['Home (FABRIKQ)','Explore the island','Experiments','Games (Quest)','Discover','Collaborate']}};
+const cerut=(new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'fr').slice(0,2).toLowerCase();
+const L=LIMBI[cerut]||LIMBI.fr;
+const RW=1456,RH=819,harta=$('harta');harta.style.backgroundImage='url("chateau-hall.jpg")';
+const ET=[['titlu-c',L.titlu,738,110],['sub-c',L.sub,734,160],
+ ['pan',L.vie,307,386,15],['pan',L.tech,203,463,12],['pan',L.univ,512,422,14],['pan',L.energ,994,419,14],['pan',L.vie,1146,386,15],['pan',L.tech,1258,464,12],
+ ...[380,542,672,805,937,1072].map((x,i)=>['men',L.m[i],x,786])];
+ET.forEach(([c,txt,x,y,f])=>{const e=document.createElement('span');e.className='t '+c;e.textContent=txt;e.style.left=x/RW*100+'%';e.style.top=y/RH*100+'%';if(f)e.style.setProperty('--f',f);harta.appendChild(e)});
+function marimeHarta(){const bw=innerWidth*1.06,bh=innerHeight*1.06,W=Math.max(bw,bh*RW/RH),H=W*RH/RW;
+ harta.style.width=W+'px';harta.style.height=H+'px';harta.style.left=(innerWidth-W)/2+'px';harta.style.top=(innerHeight-H)/2+'px';harta.style.setProperty('--u',W/RW+'px')}
+marimeHarta();addEventListener('resize',marimeHarta);
 function arata(id){
  if(!SALI[id])id='hall';const s=SALI[id],spate=fata===A?B:A;
- spate.style.backgroundImage=`url("${s.img}")`;spate.classList.add('on');fata.classList.remove('on');fata=spate;
+ spate.style.backgroundImage=id==='hall'?'none':`url("${s.img}")`;spate.classList.add('on');fata.classList.remove('on');fata=spate;
+ harta.classList.toggle('on',id==='hall');
  document.title=s.nume+' · NEOBYTE EXPO';
  const h=$('holos');h.innerHTML='';
  s.holo.forEach(g=>{const b=document.createElement('a');b.className='holo';b.href='#'+g;b.id='holo-'+g;
@@ -65,7 +89,7 @@ function arata(id){
 }
 const linistit=matchMedia('(prefers-reduced-motion: reduce)').matches;
 addEventListener('pointermove',e=>{if(linistit)return;const px=e.clientX/innerWidth,py=e.clientY/innerHeight,dx=px-.5,dy=py-.5;
- [A,B].forEach(el=>el.style.translate=`${-dx*24}px ${-dy*16}px`);
+ [A,B,harta].forEach(el=>el.style.translate=`${-dx*24}px ${-dy*16}px`);
  const L=$('lumina');L.style.setProperty('--lx',px*100+'%');L.style.setProperty('--ly',py*100+'%')});
 addEventListener('hashchange',()=>arata(location.hash.slice(1)));
 arata(location.hash.slice(1)||'hall');
