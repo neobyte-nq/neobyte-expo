@@ -33,6 +33,17 @@ body.sfarsit .urmeaza{display:none}body.sfarsit .final{display:flex}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:650px){.logo span{display:none}.pastila{padding:7px 10px;font-size:12px}.pastila .txt{display:none}.jos{bottom:10px;gap:8px}.bula{padding:9px 12px;gap:10px;font-size:12px}.bula img{width:34px;height:44px}.urmeaza,.final a{padding:10px 16px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.scena,.bee{transition-duration:.3s}.bee img{animation:none!important}.scanteie{display:none}}
+/* Decor: avatare holografice ale vizitatorilor, lumini plutitoare, firma AURORA */
+.avatar{position:absolute;z-index:2;width:var(--w,60px);border:0;padding:0;background:transparent;transform:translate(-50%,-100%);cursor:pointer;color:var(--c);filter:drop-shadow(0 0 10px var(--c))}
+.avatar svg{display:block;width:100%;height:auto;animation:avPlutire 4s ease-in-out infinite,avPalpaie 5s steps(1) infinite;animation-delay:var(--d,0s)}
+.avatar:hover svg,.avatar:focus-visible svg{filter:brightness(1.5)}
+.avatar .eticheta{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;padding:2px 7px;border:1px solid var(--c);border-radius:10px;background:#03132acc;color:#fff;font-size:10px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .25s}
+.avatar:hover .eticheta,.avatar:focus-visible .eticheta,.avatar.vorbeste .eticheta{opacity:1}
+@keyframes avPlutire{50%{translate:0 -5px}}@keyframes avPalpaie{0%,100%{opacity:.92}47%{opacity:.6}48%{opacity:.95}}
+.lumina{position:absolute;z-index:1;width:6px;height:6px;border-radius:50%;background:#fff6d8;box-shadow:0 0 10px 3px #ffcf6a88;pointer-events:none;animation:lumina var(--t,9s) ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes lumina{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(var(--dx,20px),-26px);opacity:1}}
+.firma{position:absolute;z-index:1;transform:translate(-50%,-50%);padding:4px 12px;border:1px solid #9fefff;border-radius:8px;background:linear-gradient(#0a3c6a55,#04182f88);color:#dffbff;font-weight:900;letter-spacing:.3em;font-size:clamp(10px,1vw,15px);text-shadow:0 0 8px #5ee9ff;box-shadow:0 0 18px #5ee9ff66;pointer-events:none;animation:avPalpaie 6s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){.avatar svg,.lumina,.firma{animation:none}}
 </style><link rel="preload" as="image" href="insula-aurora.jpg"><link rel="preload" as="image" href="neobyte-logo.png"><style id="nb-splash-css">.nb-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse,#133e70,#020917 75%);transition:opacity .6s;animation:nb-out .6s 6s forwards}.nb-splash img{display:block;width:min(720px,88vw);height:auto;max-height:32vh;object-fit:contain;filter:drop-shadow(0 0 18px #ffb73544)}.nb-splash.gata{opacity:0;pointer-events:none}@keyframes nb-out{to{opacity:0;visibility:hidden}}</style></head><body>
 <div class="nb-splash" id="nb-splash" aria-hidden="true"><img src="neobyte-logo.png" alt="" width="1200" height="400"></div><script>(function(){var s=document.getElementById('nb-splash'),t=Date.now(),g=false;function f(){if(g)return;g=true;setTimeout(function(){s.classList.add('gata');setTimeout(function(){s.remove()},700)},Math.max(0,800-(Date.now()-t)))}if(document.readyState==='complete')f();else addEventListener('load',f);setTimeout(f,5000)})()</script>
 <div class="blitz" aria-hidden="true"></div>
@@ -51,7 +62,7 @@ body.sfarsit .urmeaza{display:none}body.sfarsit .final{display:flex}
 const STATII=[
  {x:84,y:78,m:1,nume:'Arrivée',text:'Nous voici sur l’île AURORA ! Ce pont de lumière relie les citadelles au-dessus des nuages. Suivez-moi !'},
  {x:56,y:72,m:.85,nume:'Pont de lumière',text:'Le pont de lumière : chaque arche s’allume quand on passe. Ici, on voyage sans traces et sans cookies.'},
- {x:22,y:56,m:.66,nume:'Le virage',text:'Regardez les vaisseaux dans le ciel : ce sont les messagers de l’île. Encore quelques pas !'},
+ {x:22,y:56,m:.66,nume:'Le virage',text:'Regardez les vaisseaux dans le ciel : ce sont les messagers de l’île. Et ces silhouettes lumineuses ? Les avatars des visiteurs : cliquez sur eux pour leur parler !'},
  {x:25,y:46,m:.52,nume:'Citadelle AURORA',text:'La Citadelle AURORA : c’est ici que naîtront les prochaines salles d’EXPO. Une dernière envolée ?'},
  {x:44,y:37,m:.42,nume:'Observatoire',text:'L’Observatoire, au-dessus des nuages. Le voyage s’arrête ici pour l’instant… On retourne au hall ou on continue en 3D ?',zbor:true}
 ];
@@ -76,6 +87,20 @@ function urmator(){if(!merge&&pas<STATII.length-1)mergiLa(pas+1)}
 urm.addEventListener('click',urmator);bee.addEventListener('click',urmator);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!/^(A|BUTTON)$/.test(document.activeElement.tagName)){e.preventDefault();urmator()}});
 addEventListener('resize',()=>{marime();if(pas>=0)pune(STATII[pas])});
+/* DECOR: avatare holografice (originale, desenate in cod), lumini, firma */
+const AVATARE=[
+ {x:71,y:75,m:.8,c:'#5ee9ff',d:'0s',nume:'Léa',text:'Bonjour ! Mon avatar m’appartient : mes données restent à moi.'},
+ {x:40,y:66,m:.68,c:'#c99bff',d:'1.2s',nume:'Tom',text:'Je visite AURORA depuis Toulouse. Ici, personne ne me suit à la trace !'},
+ {x:32,y:50,m:.5,c:'#ffcf5a',d:'.6s',nume:'Ana',text:'J’apprends la sécurité en ligne avec NeoBee. C’est mon troisième voyage !'},
+ {x:52,y:38,m:.38,c:'#6bff91',d:'2s',nume:'Kai',text:'Je prépare ma propre salle à l’Observatoire. Bientôt dans EXPO !'}];
+const svgAvatar=(c,i)=>`<svg viewBox="0 0 60 120" aria-hidden="true"><defs><linearGradient id="ag${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity=".25"/></linearGradient></defs><ellipse cx="30" cy="114" rx="22" ry="5" fill="none" stroke="${c}" stroke-width="2" opacity=".8"/><ellipse cx="30" cy="114" rx="12" ry="2.5" fill="${c}" opacity=".5"/><circle cx="30" cy="20" r="12" fill="url(#ag${i})" stroke="#fff" stroke-opacity=".6"/><path d="M13 48c0-9 7-15 17-15s17 6 17 15l3 34H44l-2 28H18l-2-28H10z" fill="url(#ag${i})" stroke="#fff" stroke-opacity=".5"/><path d="M14 56h32M14 70h32M15 84h30M17 98h26" stroke="#fff" stroke-opacity=".25"/></svg>`;
+const avs=AVATARE.map((a,i)=>{const b=document.createElement('button');b.className='avatar';b.style.left=a.x+'%';b.style.top=a.y+'%';b.style.setProperty('--c',a.c);b.style.setProperty('--d',a.d);b.setAttribute('aria-label','Avatar '+a.nume);b.innerHTML=svgAvatar(a.c,i)+'<span class="eticheta">'+a.nume+'</span>';
+ b.addEventListener('click',()=>{if(merge)return;avs.forEach(x=>x.classList.remove('vorbeste'));b.classList.add('vorbeste');mesaj.innerHTML='<strong style="color:'+a.c+'">Avatar '+a.nume+' :</strong> '+a.text});scena.appendChild(b);return b});
+function marimeAvatare(){avs.forEach((b,i)=>b.style.setProperty('--w',lat()*AVATARE[i].m*.5+'px'))}
+for(let k=0;k<22;k++){const l=document.createElement('i');l.className='lumina';l.style.left=(8+Math.random()*84)+'%';l.style.top=(12+Math.random()*55)+'%';l.style.setProperty('--t',(7+Math.random()*7)+'s');l.style.setProperty('--d',(-Math.random()*10)+'s');l.style.setProperty('--dx',(Math.random()*50-25)+'px');scena.appendChild(l)}
+{const f=document.createElement('div');f.className='firma';f.textContent='AURORA';f.style.left='23%';f.style.top='26%';scena.appendChild(f)}
+marimeAvatare();addEventListener('resize',marimeAvatare);
+{const lume=document.querySelector('.lume');lume.addEventListener('scroll',()=>{lume.scrollLeft=0;lume.scrollTop=0})}/* focus pe avatar nu muta imaginea; camera o muta doar NeoBee */
 /* intrare: NeoBee vine prin arcada (din dreapta jos) si se opreste la capatul podului */
 marime();pune({x:104,y:96,m:1.2});camera(STATII[0].x,true);bee.offsetWidth;setTimeout(()=>mergiLa(0),700);
 })();
