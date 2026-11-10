@@ -35,6 +35,7 @@
 .nbo-raspuns{margin-top:8px;color:#345}
 #nbo-liber{position:fixed;left:0;top:0;z-index:8990;width:clamp(70px,8vw,105px);cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
 #nbo-liber img{display:block;width:100%;filter:drop-shadow(0 8px 12px rgba(0,20,60,.6));pointer-events:none}
+#nbo-liber img.nbo-oglinda{position:absolute;left:0;top:0;transform:scaleX(-1);opacity:0}
 #nbo-liber:hover img{filter:drop-shadow(0 0 14px #3cf)}
 .nbo-spune{position:fixed;z-index:9002;max-width:min(260px,calc(100vw - 32px));background:#031c3dee;color:#e8f6ff;border:1px solid #69eaff;border-radius:14px;padding:9px 12px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 0 22px #25cfff55;pointer-events:none;opacity:0;transition:opacity .3s}
 .nbo-spune.vizibil{opacity:1}
@@ -93,7 +94,7 @@
         const ow = o.w * 1.2 / 100 * r.width, oh = o.h * 1.2 / 100 * r.height;
         let dx = mx - cx, dy = my - cy; const d = Math.hypot(dx, dy) || 1, k = Math.min(d / 160, 1) * w * .035;
         const s = ochi[i].style;
-        s.display = 'block'; s.width = ow + 'px'; s.height = oh + 'px';
+        s.display = 'block'; s.width = ow + 'px'; s.height = oh + 'px'; s.opacity = img.style.opacity || '';
         s.transform = `translate(${cx - ow / 2 + dx / d * k}px,${cy - oh / 2 + dy / d * k}px) scaleY(${clipire})`;
       });
     });
@@ -122,7 +123,9 @@
     const el = document.createElement('div'); el.id = 'nbo-liber';
     el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', TEXT[limba()].buton);
     const img = document.createElement('img'); img.alt = ''; img.src = baza + 'neobee_front_ochi.png';
-    el.appendChild(img); document.body.appendChild(el);
+    // a doua poza, in oglinda: la schimbarea directiei pozele se estompeaza una in alta (fara rasucire)
+    const img2 = document.createElement('img'); img2.alt = ''; img2.className = 'nbo-oglinda'; img2.src = img.src;
+    el.append(img, img2); document.body.appendChild(el);
     const IMG = { sta: baza + 'neobee_front_ochi.png', zboara: baza + 'neobee_zbor_fata_ochi.png' };
     const z = new Image(); z.src = IMG.zboara;
     let x = innerWidth - 150, y = innerHeight * .55, tx = x, ty = y, dir = 1, t = 0;
@@ -166,10 +169,11 @@
       const v = Math.hypot(vx, vy);
       if (!zbor && v > 45) zbor = true; else if (zbor && v < 18) zbor = false;          // fara palpaire intre poze
       const zboara = zbor; if (Math.abs(vx) > 25) dir = vx > 0 ? 1 : -1;
-      intoarcere += ((zboara ? dir : 1) - intoarcere) * Math.min(1, dt * 3);              // se intoarce treptat, nu brusc
-      const s = zboara ? IMG.zboara : IMG.sta; if (img.getAttribute('src') !== s) img.setAttribute('src', s);
+      intoarcere += ((zboara ? dir : 1) - intoarcere) * Math.min(1, dt * 6);              // se intoarce treptat, nu brusc
+      const s = zboara ? IMG.zboara : IMG.sta; if (img.getAttribute('src') !== s) { img.setAttribute('src', s); img2.setAttribute('src', s); }
       const inclin = Math.max(-8, Math.min(8, vx / 14));
-      el.style.transform = `translate(${x}px,${y + Math.sin(t * .8) * 5}px) rotate(${inclin}deg) scaleX(${Math.abs(intoarcere) < .15 ? (intoarcere < 0 ? -.15 : .15) : intoarcere})`;
+      const o = Math.min(1, Math.max(0, (1 - intoarcere) / 2)); img.style.opacity = 1 - o; img2.style.opacity = o;
+      el.style.transform = `translate(${x}px,${y + Math.sin(t * .8) * 5}px) rotate(${inclin}deg)`;
       if (sursa) {
         if (era && !aratatPrima) { aratatPrima = true; arata(); }
         if (!era) { aratatPrima = false; spune.classList.remove('vizibil'); }
