@@ -36,6 +36,8 @@
 #nbo-liber{position:fixed;left:0;top:0;z-index:8990;width:clamp(70px,8vw,105px);cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
 #nbo-liber img{display:block;width:100%;filter:drop-shadow(0 8px 12px rgba(0,20,60,.6));pointer-events:none}
 #nbo-liber:hover img{filter:drop-shadow(0 0 14px #3cf)}
+.nbo-spune{position:fixed;z-index:9002;max-width:min(260px,calc(100vw - 32px));background:#031c3dee;color:#e8f6ff;border:1px solid #69eaff;border-radius:14px;padding:9px 12px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 0 22px #25cfff55;pointer-events:none;opacity:0;transition:opacity .3s}
+.nbo-spune.vizibil{opacity:1}
 .nbo-inchide{position:absolute;right:8px;top:4px;border:0;background:none;font-size:18px;cursor:pointer;color:#678}`;
 
   let mx = innerWidth / 2, my = innerHeight / 2, clipire = 1;
@@ -142,6 +144,13 @@
     const sel = script.getAttribute('data-liber'), scena = sel ? document.querySelector(sel) : null;
     const peEcran = () => !scena || (scena.getBoundingClientRect().width > 0 && (!scena.checkVisibility || scena.checkVisibility({ opacityProperty: true, visibilityProperty: true })));
     let era = true;
+    // Mesajele scenei (ex. #message din hol) le spune NeoBee intr-o bula mica langa el, apoi dispare.
+    const sursa = scena && scena.querySelector('#message'), spune = document.createElement('div');
+    spune.className = 'nbo-spune'; spune.setAttribute('aria-live', 'polite'); document.body.appendChild(spune);
+    let tSpune = 0;
+    const arata = () => { if (!sursa || !sursa.textContent.trim()) return; spune.innerHTML = sursa.innerHTML; spune.classList.add('vizibil'); clearTimeout(tSpune); tSpune = setTimeout(() => spune.classList.remove('vizibil'), 6000); };
+    if (sursa) { new MutationObserver(arata).observe(sursa, { childList: true, characterData: true, subtree: true }); }
+    let aratatPrima = false;
     (function pas() {
       const e = peEcran(); if (e !== era) { era = e; el.style.display = e ? '' : 'none'; if (!e && deschis) inchide(); }
       t += .05; const dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
@@ -149,6 +158,14 @@
       const zboara = d > 25; if (zboara && Math.abs(dx) > 8) dir = dx > 0 ? 1 : -1;
       const s = zboara ? IMG.zboara : IMG.sta; if (img.getAttribute('src') !== s) img.setAttribute('src', s);
       el.style.transform = `translate(${x}px,${y + Math.sin(t) * 6}px) scaleX(${zboara && dir < 0 ? -1 : 1})`;
+      if (sursa) {
+        if (era && !aratatPrima) { aratatPrima = true; arata(); }
+        if (!era) { aratatPrima = false; spune.classList.remove('vizibil'); }
+        const sw = spune.offsetWidth, bw = lat();
+        spune.style.left = Math.min(Math.max(16, x + bw / 2 - sw / 2), innerWidth - sw - 16) + 'px';
+        spune.style.top = Math.max(8, y - spune.offsetHeight - 6) + 'px';
+        if (deschis) spune.classList.remove('vizibil');
+      }
       requestAnimationFrame(pas);
     })();
   }
