@@ -3,125 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Devenir partenaire · NEOBYTE</title>
-<meta name="description" content="Neobyte Construction FR — offre pour entreprises (île dans EXPO 3D, guide IA NeoBee, IA locale) et partenariats pour investisseurs.">
+<title>Devenir partenaire · Neobyte</title>
+<meta name="description" content="Neobyte Construction FR — votre Île dans EXPO 3D, guidée par NeoBee. Un web sans cookies de pistage, avec une IA locale.">
 <style>
-:root{--gold:#ffce56;--blue:#6fe8ff;--navy:#03132a;--card:#06203fe6;--txt:#f5fbff;--soft:#bfe9ff}
+/* Polices hebergees ici : aucune requete vers des tiers (site sans pistage) */
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+:root{--bg:#0F1420;--txt:#F2EEE6;--soft:#C6CBD6;--mute:#A9B0BF;--gold:#F2B33D;--gold-hi:#FFD27A;--card:#161D2C;--line:#242C3E;--warm:#E3D7BE}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(#020b18cc,#03132af2),url('insula-aurora.jpg') center/cover fixed #06122a;color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
-a{color:var(--blue)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:var(--gold)}a:hover{color:var(--gold-hi)}
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,48px);background:#010a18e6;border-bottom:1px solid #1d4a6b}
-.logo{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:.1em;text-decoration:none;color:#fff;font-size:clamp(16px,2.2vw,22px)}
-.logo img{height:38px;width:auto}.logo b{color:var(--gold)}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-.pastila{padding:7px 14px;border:1px solid #7de7ff;border-radius:999px;background:#03132acc;color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
-.pastila:hover{background:#0c3d6e}
-.pastila.or{border-color:var(--gold);color:var(--gold)}
-main{max-width:1040px;margin:0 auto;padding:0 16px 60px}
-.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:56px 0 32px}
-.hero h1{margin:0 0 12px;font-size:clamp(28px,4.6vw,48px);line-height:1.15}
-.hero h1 b{color:var(--gold)}
-.hero p{margin:0 0 20px;color:var(--soft);font-size:clamp(15px,1.8vw,18px);max-width:620px}
-.hero img{width:clamp(110px,18vw,200px);height:auto;filter:drop-shadow(0 0 22px #5ee9ff66);animation:plutire 3s ease-in-out infinite}
-@keyframes plutire{50%{translate:0 -10px}}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-block;border:1px solid #ffda73;border-radius:30px;padding:12px 22px;color:#07182e;background:linear-gradient(#ffeaa6,#ffbd37);font-weight:900;text-decoration:none;box-shadow:0 0 22px #ffc44b55}
-.btn.al{background:#05254bee;color:#fff;border-color:#7de7ff;box-shadow:none}
-section{margin-top:44px;scroll-margin-top:80px}
-h2{font-size:clamp(22px,3vw,30px);margin:0 0 6px}
-h2 span{color:var(--gold)}
-.intro{color:var(--soft);margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid #2b6d93;border-radius:16px;padding:18px 18px 14px}
-.card h3{margin:0 0 6px;font-size:17px;color:var(--blue)}
-.card p{margin:0;font-size:15px}
-.etapes{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.etapes li{counter-increment:e;background:var(--card);border:1px solid #2b6d93;border-radius:14px;padding:12px 16px 12px 56px;position:relative}
-.etapes li:before{content:counter(e);position:absolute;left:14px;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#07182e;font-weight:900;display:grid;place-items:center}
-.etat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.etat div{background:var(--card);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;font-size:15px}
-.etat .ok{border-color:#5ee08a}.etat .wip{border-color:var(--gold)}
-.etat strong{display:block}
-.contact{margin-top:52px;text-align:center;background:var(--card);border:1px solid #ffda7399;border-radius:20px;padding:28px 18px}
-.contact p{color:var(--soft);margin:0 0 16px}
-footer{text-align:center;color:#8fb6cc;font-size:13px;padding:22px 16px 30px}
-@media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center;padding-top:34px}.hero img{margin:0 auto;order:-1}.hero p{margin-inline:auto}.btns{justify-content:center}nav .pastila.txt{display:none}}
-@media(prefers-reduced-motion:reduce){.hero img{animation:none}html{scroll-behavior:auto}}
+h1,h2,h3,.num{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:48px 24px}
+header.wrap{padding:24px 24px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+header img{height:72px;width:auto;max-width:70vw;object-fit:contain;display:block}
+.langues{display:flex;gap:4px;padding:4px;border:1px solid #2A3245;border-radius:999px}
+.langues button{min-height:44px;min-width:52px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:600 14px Inter,sans-serif;cursor:pointer}
+.langues button[aria-pressed="true"]{background:var(--gold);color:#1A1305}
+.kicker{margin:0 0 16px;color:var(--gold);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:72px 24px 56px}
+.hero h1{margin:0 0 20px;font-size:clamp(36px,6vw,64px);line-height:1.08;max-width:820px}
+.hero p.lead{margin:0 0 32px;font-size:19px;color:var(--soft);max-width:680px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--gold);color:#1A1305;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--gold-hi);color:#1A1305}
+.btn.al{background:transparent;border:1px solid #3A4459;color:var(--txt)}
+.btn.al:hover{border-color:var(--gold);color:var(--txt)}
+h2.titre{margin:0 0 8px;font-size:32px}
+p.intro{margin:0 0 28px;color:var(--soft);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{padding:24px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.card h3{margin:0 0 8px;font-size:18px;color:var(--gold)}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.offre{padding:40px;border-radius:20px;background:#1B1508;border:1px solid #5A4416}
+.offre h2{margin:0 0 12px;font-size:clamp(28px,4vw,40px);line-height:1.15}
+.offre .lead{margin:0 0 32px;color:var(--warm);max-width:700px;font-size:17px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 32px}
+.item{display:flex;gap:12px;align-items:flex-start}
+.item svg{flex:0 0 auto;margin-top:3px}
+.item p{margin:0}.item p:first-child{font-weight:600}.item p+p{color:var(--warm);font-size:15px}
+.offre .btns{margin-top:32px;gap:16px}
+.prix{color:var(--warm);font-size:15px}
+.etapes{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.etapes li{padding:24px;border-radius:14px;border:1px solid var(--line)}
+.num{display:block;font-size:28px;color:var(--gold)}
+.etapes span:last-child{display:block;color:var(--soft)}
+.duo{display:flex;flex-wrap:wrap;gap:32px}
+.duo>div{flex:1 1 320px;padding:32px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.duo h2{margin:0 0 16px;font-size:24px}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.lbl{margin:0 0 4px;color:var(--mute);font-size:15px}
+.contact p{margin:0 0 4px}.contact .mail{margin:0 0 16px;font-size:18px}
+footer{border-top:1px solid var(--line)}
+footer p{max-width:1120px;margin:0 auto;padding:24px;color:var(--mute);font-size:14px}
+@media(max-width:640px){.hero{padding:48px 16px 40px}.wrap{padding:36px 16px}header.wrap{padding:16px 16px 0}header img{height:56px}.offre{padding:24px}.duo>div{padding:24px}.items{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="https://www.neobyte.fr/"><img src="neobyte-emblema.png" alt=""><span>NEO<b>BYTE</b></span></a>
-  <nav>
-    <a class="pastila txt" href="#entreprises">Entreprises</a>
-    <a class="pastila txt" href="#investisseurs">Investisseurs</a>
-    <a class="pastila or" href="#contact">Contact</a>
-  </nav>
+
+<header class="wrap">
+  <a href="https://www.neobyte.fr"><img src="neobyte-construction-logo.png" alt="Neobyte Construction"></a>
+  <div class="langues" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
 </header>
 
 <main>
-  <div class="hero">
-    <div>
-      <h1>Devenez <b>partenaire</b> de Neobyte</h1>
-      <p>Un web qui respecte vos visiteurs : espaces interactifs 2D/3D, guide IA NeoBee hébergé en France, sans cookies de suivi. Pour les entreprises qui veulent se présenter autrement, et pour ceux qui veulent construire avec nous.</p>
-      <div class="btns">
-        <a class="btn" href="#entreprises">Je suis une entreprise</a>
-        <a class="btn al" href="#investisseurs">Je suis investisseur / partenaire</a>
-      </div>
-    </div>
-    <img src="neobee_front.png" alt="NeoBee, le guide IA de Neobyte">
+<section class="wrap hero">
+  <p class="kicker" data-t="kicker">Neobyte Construction FR · Toulouse</p>
+  <h1 data-t="heroTitle">Un web libre, sans cookies de pistage, avec une IA qui reste chez vous.</h1>
+  <p class="lead" data-t="heroText">Neobyte construit le O.I. Browser et les espaces EXPO 2D et 3D : naviguer devient une visite, et votre vie privée passe en premier.</p>
+  <div class="btns">
+    <a class="btn" href="mailto:partner@neobyte.fr" data-t="ctaMain">Devenir partenaire</a>
+    <a class="btn al" href="https://expo.neobyte.fr" data-t="ctaExpo">Visiter EXPO 2D</a>
   </div>
+</section>
 
-  <section id="entreprises">
-    <h2>Pour les <span>entreprises</span></h2>
-    <p class="intro">Votre île dans EXPO : un espace de présentation interactif, avec un guide IA qui répond à vos visiteurs.</p>
-    <div class="grid">
-      <div class="card"><h3>Votre île dans EXPO 3D</h3><p>Un espace à votre image où les visiteurs découvrent vos produits et services en se déplaçant, comme dans une exposition.</p></div>
-      <div class="card"><h3>NeoBee, votre guide IA</h3><p>NeoBee accueille les visiteurs et répond à leurs questions sur votre activité, à partir de vos propres documents.</p></div>
-      <div class="card"><h3>IA locale, données protégées</h3><p>L’IA tourne sur nos serveurs en France. Vos données et celles de vos visiteurs ne sont pas envoyées aux grandes plateformes.</p></div>
-      <div class="card"><h3>Sans cookies de suivi</h3><p>Vos visiteurs ne sont pas pistés. La confiance devient un argument pour votre marque.</p></div>
-    </div>
-    <h3 style="margin:26px 0 10px">Comment ça marche</h3>
-    <ol class="etapes">
-      <li><strong>Échange de 20 minutes</strong> — vos besoins, votre public, vos contenus.</li>
-      <li><strong>Configuration</strong> — création de votre île et préparation de NeoBee avec vos documents.</li>
-      <li><strong>Mise en ligne et suivi</strong> — hébergement, mises à jour et améliorations.</li>
-    </ol>
-    <p class="intro" style="margin-top:14px">Tarifs : frais de mise en place + abonnement mensuel. <strong>Tarif pilote</strong> pour les premières entreprises partenaires — sur demande.</p>
-  </section>
+<section class="wrap">
+  <h2 class="titre" data-t="conceptTitle">Le concept</h2>
+  <p class="intro" data-t="conceptText">Un navigateur gratuit, une IA locale et des espaces web interactifs, financés par des services aux entreprises et une publicité sans pistage.</p>
+  <div class="grid">
+    <div class="card"><h3 data-t="p1t">O.I. Browser</h3><p data-t="p1">Un navigateur qui met la confidentialité en premier, avec un assistant IA local (Ollama).</p></div>
+    <div class="card"><h3 data-t="p2t">Zéro cookie de pistage</h3><p data-t="p2">Aucun suivi publicitaire. Le navigateur informe aussi sur vos droits numériques.</p></div>
+    <div class="card"><h3 data-t="p3t">EXPO 2D &amp; 3D</h3><p data-t="p3">Des espaces web interactifs que l’on explore, au lieu de simples pages à lire.</p></div>
+    <div class="card"><h3 data-t="p4t">Ouvert</h3><p data-t="p4">Un socle open source et transparent : vous payez un service, jamais une licence.</p></div>
+  </div>
+</section>
 
-  <section id="investisseurs">
-    <h2>Pour les <span>investisseurs</span> et partenaires</h2>
-    <p class="intro">Neobyte construit un navigateur et des espaces web qui placent la vie privée en premier, avec une IA qui reste chez l’utilisateur.</p>
-    <div class="grid">
-      <div class="card"><h3>Le projet</h3><p>Neobyte O.I. Browser : navigateur gratuit avec assistant IA local, sans pistage, qui informe sur les droits numériques, et espaces EXPO 2D/3D.</p></div>
-      <div class="card"><h3>Le modèle</h3><p>Navigateur gratuit. Revenus : services aux entreprises (îles EXPO, intégration d’IA locale) et publicité sans suivi dans EXPO.</p></div>
-      <div class="card"><h3>Open source</h3><p>Le socle technique est libre. Les clients paient le service, l’hébergement et l’accompagnement, pas une licence fermée.</p></div>
+<section class="wrap">
+  <div class="offre">
+    <p class="kicker" data-t="offerKicker">Offre partenaire</p>
+    <h2 data-t="offerTitle">Votre Île dans EXPO 3D, guidée par NeoBee</h2>
+    <p class="lead" data-t="offerText">Un site se lit. Une Île Neobyte se visite. NeoBee, notre abeille-robot guide IA, accueille vos visiteurs et répond à leurs questions sur votre entreprise.</p>
+    <div class="items" id="items"></div>
+    <div class="btns">
+      <a class="btn" href="mailto:partner@neobyte.fr" data-t="offerCta">Demander mon Île</a>
+      <span class="prix" data-t="price">Tarif pilote pour les premiers partenaires — sur demande</span>
     </div>
-    <h3 style="margin:26px 0 10px">Où en sommes-nous</h3>
-    <div class="etat">
-      <div class="ok"><strong>EXPO 2D</strong>En ligne — <a href="https://expo.neobyte.fr/">expo.neobyte.fr</a></div>
-      <div class="wip"><strong>EXPO 3D</strong>En développement</div>
-      <div class="wip"><strong>O.I. Browser</strong>En développement</div>
-      <div><strong>Financement</strong>Autofinancé ; demandes de soutien en cours</div>
-    </div>
-    <h3 style="margin:26px 0 10px">Ce que nous recherchons</h3>
-    <div class="grid">
-      <div class="card"><h3>Investissement</h3><p>Pour l’infrastructure IA (serveurs, GPU) et l’accélération d’EXPO 3D.</p></div>
-      <div class="card"><h3>Partenaires techniques</h3><p>Hébergement en Europe, calcul GPU, intégration.</p></div>
-      <div class="card"><h3>Premiers clients pilotes</h3><p>Entreprises prêtes à tester une île EXPO avec NeoBee.</p></div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="contact">
-    <h2>Parlons-en</h2>
-    <p>Écrivez-nous pour un échange de 20 minutes, entreprise ou investisseur.</p>
-    <a class="btn" href="mailto:partner@neobyte.fr?subject=Partenariat%20Neobyte">partner@neobyte.fr</a>
-  </section>
+<section class="wrap">
+  <h2 class="titre" style="margin-bottom:24px" data-t="stepsTitle">Comment ça marche</h2>
+  <ol class="etapes">
+    <li><span class="num">01</span><span data-t="s1">Un échange de 20 minutes pour comprendre votre activité.</span></li>
+    <li><span class="num">02</span><span data-t="s2">Une maquette de votre Île et du discours de NeoBee.</span></li>
+    <li><span class="num">03</span><span data-t="s3">Mise en ligne sur EXPO, puis ajustements ensemble.</span></li>
+  </ol>
+</section>
+
+<section class="wrap" style="padding-bottom:72px">
+  <div class="duo">
+    <div>
+      <h2 data-t="companyTitle">L’entreprise</h2>
+      <dl>
+        <dt data-t="kNom">Nom</dt><dd>Neobyte Construction FR</dd>
+        <dt data-t="kForme">Forme</dt><dd data-t="vForme">Entreprise individuelle</dd>
+        <dt data-t="kAct">Activité</dt><dd data-t="vAct">Développement informatique</dd>
+        <dt data-t="kDate">Créée le</dt><dd>11/09/2026</dd>
+        <dt data-t="kVille">Ville</dt><dd>Toulouse, Occitanie</dd>
+      </dl>
+    </div>
+    <div class="contact">
+      <h2>Contact</h2>
+      <p class="lbl" data-t="contactPartner">Partenariats</p>
+      <p class="mail"><a href="mailto:partner@neobyte.fr">partner@neobyte.fr</a></p>
+      <p class="lbl" data-t="contactWeb">Sur le web</p>
+      <p><a href="https://www.neobyte.fr">www.neobyte.fr</a></p>
+      <p><a href="https://expo.neobyte.fr">expo.neobyte.fr</a></p>
+      <p style="margin:0"><a href="https://expo3d.neobyte.fr">expo3d.neobyte.fr</a></p>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer>© 2026 Neobyte Construction FR · Toulouse, France · <a href="https://www.neobyte.fr/">neobyte.fr</a> · Sans cookies de suivi</footer>
+<footer><p data-t="footer">© 2026 Neobyte Construction FR · Toulouse · Site sans cookies de pistage</p></footer>
+
+<script>
+(function(){
+  var T={
+    fr:{kicker:'Neobyte Construction FR · Toulouse',
+      heroTitle:'Un web libre, sans cookies de pistage, avec une IA qui reste chez vous.',
+      heroText:'Neobyte construit le O.I. Browser et les espaces EXPO 2D et 3D : naviguer devient une visite, et votre vie privée passe en premier.',
+      ctaMain:'Devenir partenaire',ctaExpo:'Visiter EXPO 2D',
+      conceptTitle:'Le concept',
+      conceptText:'Un navigateur gratuit, une IA locale et des espaces web interactifs, financés par des services aux entreprises et une publicité sans pistage.',
+      p1t:'O.I. Browser',p1:'Un navigateur qui met la confidentialité en premier, avec un assistant IA local (Ollama).',
+      p2t:'Zéro cookie de pistage',p2:'Aucun suivi publicitaire. Le navigateur informe aussi sur vos droits numériques.',
+      p3t:'EXPO 2D & 3D',p3:'Des espaces web interactifs que l’on explore, au lieu de simples pages à lire.',
+      p4t:'Ouvert',p4:'Un socle open source et transparent : vous payez un service, jamais une licence.',
+      offerKicker:'Offre partenaire',offerTitle:'Votre Île dans EXPO 3D, guidée par NeoBee',
+      offerText:'Un site se lit. Une Île Neobyte se visite. NeoBee, notre abeille-robot guide IA, accueille vos visiteurs et répond à leurs questions sur votre entreprise.',
+      items:[['Votre Île 3D','Un espace à votre image, exploré librement.'],['Vitrine EXPO 2D','Une version simple, accessible partout.'],['Hébergement en France','Sans cookies de pistage.'],['NeoBee, guide IA','IA locale : les données ne partent pas chez des tiers.'],['Visibilité EXPO','Publicité sans pistage dans le parcours.'],['Modèle ouvert','Socle open source, sans licence.']],
+      offerCta:'Demander mon Île',price:'Tarif pilote pour les premiers partenaires — sur demande',
+      stepsTitle:'Comment ça marche',
+      s1:'Un échange de 20 minutes pour comprendre votre activité.',s2:'Une maquette de votre Île et du discours de NeoBee.',s3:'Mise en ligne sur EXPO, puis ajustements ensemble.',
+      companyTitle:'L’entreprise',kNom:'Nom',kForme:'Forme',vForme:'Entreprise individuelle',kAct:'Activité',vAct:'Développement informatique',kDate:'Créée le',kVille:'Ville',
+      contactPartner:'Partenariats',contactWeb:'Sur le web',
+      footer:'© 2026 Neobyte Construction FR · Toulouse · Site sans cookies de pistage',
+      title:'Devenir partenaire · Neobyte'},
+    en:{kicker:'Neobyte Construction FR · Toulouse',
+      heroTitle:'A free web, with no tracking cookies and an AI that stays with you.',
+      heroText:'Neobyte builds the O.I. Browser and the EXPO 2D and 3D spaces: browsing becomes a visit, and your privacy comes first.',
+      ctaMain:'Become a partner',ctaExpo:'Visit EXPO 2D',
+      conceptTitle:'The concept',
+      conceptText:'A free browser, a local AI and interactive web spaces, funded by services for businesses and advertising without tracking.',
+      p1t:'O.I. Browser',p1:'A privacy-first browser with a local AI assistant (Ollama).',
+      p2t:'Zero tracking cookies',p2:'No ad tracking. The browser also explains your digital rights.',
+      p3t:'EXPO 2D & 3D',p3:'Interactive web spaces you explore, not just pages you read.',
+      p4t:'Open',p4:'An open-source, transparent base: you pay for a service, never a licence.',
+      offerKicker:'Partner offer',offerTitle:'Your Island in EXPO 3D, guided by NeoBee',
+      offerText:'A website is read. A Neobyte Island is visited. NeoBee, our robot-bee AI guide, welcomes your visitors and answers their questions about your business.',
+      items:[['Your 3D Island','A space in your image, explored freely.'],['EXPO 2D showcase','A simple version, reachable anywhere.'],['Hosted in France','No tracking cookies.'],['NeoBee, AI guide','Local AI: data never goes to third parties.'],['EXPO visibility','Tracking-free advertising along the tour.'],['Open model','Open-source base, no licence.']],
+      offerCta:'Request my Island',price:'Pilot pricing for our first partners — on request',
+      stepsTitle:'How it works',
+      s1:'A 20-minute call to understand your business.',s2:'A mock-up of your Island and of NeoBee’s script.',s3:'Live on EXPO, then fine-tuning together.',
+      companyTitle:'The company',kNom:'Name',kForme:'Type',vForme:'Sole proprietorship (EI)',kAct:'Activity',vAct:'Software development',kDate:'Founded',kVille:'City',
+      contactPartner:'Partnerships',contactWeb:'On the web',
+      footer:'© 2026 Neobyte Construction FR · Toulouse · A site without tracking cookies',
+      title:'Become a partner · Neobyte'}
+  };
+  var tick='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+  function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function aplica(l){
+    var t=T[l]||T.fr;
+    document.documentElement.lang=l;document.title=t.title;
+    document.querySelectorAll('[data-t]').forEach(function(el){var k=el.getAttribute('data-t');if(t[k]!=null)el.textContent=t[k]});
+    document.getElementById('items').innerHTML=t.items.map(function(i){return '<div class="item">'+tick+'<div><p>'+esc(i[0])+'</p><p>'+esc(i[1])+'</p></div></div>'}).join('');
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false')});
+  }
+  var l='fr';
+  try{var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])l=q;else{var s=localStorage.getItem('nb-lang');if(s&&T[s])l=s}}catch(e){}
+  aplica(l);
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-lang');aplica(n);try{localStorage.setItem('nb-lang',n)}catch(e){}})});
+})();
+</script>
 </body>
 </html>
