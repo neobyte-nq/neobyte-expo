@@ -126,6 +126,7 @@
     const IMG = { sta: baza + 'neobee_front_ochi.png', zboara: baza + 'neobee_zbor_fata_ochi.png' };
     const z = new Image(); z.src = IMG.zboara;
     let x = innerWidth - 150, y = innerHeight * .55, tx = x, ty = y, dir = 1, t = 0;
+    let vx = 0, vy = 0, intoarcere = 1, zbor = false, ultim = performance.now();   // miscare lina: viteza si intoarcere treptata
     let ultimaMiscare = Date.now(), ocupat = 0, ultimScroll = 0;
     const lat = () => el.offsetWidth || 100, inalt = () => el.offsetHeight || 150;
     const colt = () => { tx = innerWidth - lat() - 24; ty = innerHeight - inalt() - 100; };
@@ -137,8 +138,11 @@
     setInterval(() => {
       if (deschis || Date.now() - ocupat < 6000) return;
       if (Date.now() - ultimaMiscare > 6000) { tx = Math.min(Math.max(mx + 50, 20), innerWidth - lat() - 20); ty = Math.min(Math.max(my - 130, 60), innerHeight - inalt() - 100); }
-      else if (Math.random() < .55) alege();
-    }, 3500);
+      else { const r = Math.random();
+        if (r < .4) alege();                                                                  // pleaca agale altundeva
+        else if (r < .7) { tx = Math.min(Math.max(40, x + (Math.random() - .5) * 220), innerWidth - lat() - 40); ty = Math.min(Math.max(70, y + (Math.random() - .5) * 140), innerHeight - inalt() - 100); }   // se joaca prin apropiere
+      }                                                                                       // altfel: sta si pluteste
+    }, 4200);
     const deschide = () => { deschis = !deschis; balon.style.display = deschis ? 'block' : 'none'; if (deschis) { tx = x; ty = y; balon.querySelector('input').focus(); } };
     el.onclick = deschide; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); deschide(); } };
     const sel = script.getAttribute('data-liber'), scena = sel ? document.querySelector(sel) : null;
@@ -154,10 +158,18 @@
     (function pas() {
       const e = peEcran(); if (e !== era) { era = e; el.style.display = e ? '' : 'none'; if (!e && deschis) inchide(); }
       t += .05; const dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
-      x += dx * .02; y += dy * .02;
-      const zboara = d > 25; if (zboara && Math.abs(dx) > 8) dir = dx > 0 ? 1 : -1;
+      const acum = performance.now(), dt = Math.min((acum - ultim) / 1000, .05); ultim = acum;
+      // spre tinta cu viteza limitata si accelerare blanda; incetineste frumos cand ajunge
+      const vmax = Math.min(140, 40 + d * .9), ax = d > 1 ? dx / d * vmax - vx : -vx, ay = d > 1 ? dy / d * vmax - vy : -vy;
+      vx += ax * Math.min(1, dt * 1.6); vy += ay * Math.min(1, dt * 1.6);
+      x += vx * dt; y += vy * dt;
+      const v = Math.hypot(vx, vy);
+      if (!zbor && v > 45) zbor = true; else if (zbor && v < 18) zbor = false;          // fara palpaire intre poze
+      const zboara = zbor; if (Math.abs(vx) > 25) dir = vx > 0 ? 1 : -1;
+      intoarcere += ((zboara ? dir : 1) - intoarcere) * Math.min(1, dt * 3);              // se intoarce treptat, nu brusc
       const s = zboara ? IMG.zboara : IMG.sta; if (img.getAttribute('src') !== s) img.setAttribute('src', s);
-      el.style.transform = `translate(${x}px,${y + Math.sin(t) * 6}px) scaleX(${zboara && dir < 0 ? -1 : 1})`;
+      const inclin = Math.max(-8, Math.min(8, vx / 14));
+      el.style.transform = `translate(${x}px,${y + Math.sin(t * .8) * 5}px) rotate(${inclin}deg) scaleX(${Math.abs(intoarcere) < .15 ? (intoarcere < 0 ? -.15 : .15) : intoarcere})`;
       if (sursa) {
         if (era && !aratatPrima) { aratatPrima = true; arata(); }
         if (!era) { aratatPrima = false; spune.classList.remove('vizibil'); }
