@@ -17,3 +17,9 @@ Pozitiile sunt in procente din ecran, deci traseul merge si pe telefon. Fara poz
 Fara panou: cruce de sageti jos in stanga (✈ in mijloc = zbor), tastele ↑↓←→ / WASD / ZQSD, tragere cu degetul pe telefon.
 Bara sus: ← hol, ● inregistreaza, ▶ reda ultimul traseu, limba (FR la pornire). In hol: „🐝 Jouer” langa „Accueil”.
 API nou: nb.muta(dx, dy) in pixeli.
+
+## Ochi vii + chat (neobee/neobee-ochi.js)
+Pe fiecare pagina: <script src="neobee/neobee-ochi.js" defer></script>. Ochii lui NeoBee urmaresc cursorul si clipesc;
+imaginile cu fata folosesc variantele fara ochi (neobee_front_ochi.png, neobee_fata_ochi.png, neobee_zbor_fata_ochi.png).
+Butonul 💬 de langa NeoBee deschide balonul „Cu ce te pot ajuta?” (deocamdata raspuns scris; AI-ul de pe stup se leaga mai tarziu).
+Cu data-liber (chateau, atelier, educatie): NeoBee zboara liber, vine langa tine cand stai, se retrage in colt cand tastezi, dai clic sau derulezi repede. Clic pe el = chat.
