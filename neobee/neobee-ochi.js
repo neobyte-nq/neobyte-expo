@@ -113,6 +113,7 @@
 
 
   /* NeoBee liber: pentru paginile unde NeoBee nu are alt rol (data-liber pe script).
+     data-liber="#interior" = apare doar cand acea scena e pe ecran (ex. holul din index).
      Se plimba singur; cand te opresti vine langa tine; cand tastezi, dai clic
      sau derulezi repede, se retrage in colt ca sa nu te incurce. Clic = chat. */
   function liber() {
@@ -124,20 +125,25 @@
     const z = new Image(); z.src = IMG.zboara;
     let x = innerWidth - 150, y = innerHeight * .55, tx = x, ty = y, dir = 1, t = 0;
     let ultimaMiscare = Date.now(), ocupat = 0, ultimScroll = 0;
-    const colt = () => { tx = innerWidth - el.offsetWidth - 20; ty = innerHeight - el.offsetHeight - 70; };
-    const alege = () => { const m = 60; tx = m + Math.random() * (innerWidth - 2 * m - el.offsetWidth); ty = 70 + Math.random() * (innerHeight - 200 - el.offsetHeight); };
+    const lat = () => el.offsetWidth || 100, inalt = () => el.offsetHeight || 150;
+    const colt = () => { tx = innerWidth - lat() - 24; ty = innerHeight - inalt() - 100; };
+    const alege = () => { const m = 60; tx = m + Math.random() * (innerWidth - 2 * m - lat()); ty = 70 + Math.random() * Math.max(10, innerHeight - 220 - inalt()); };
     addEventListener('pointermove', () => (ultimaMiscare = Date.now()), { passive: true });
     addEventListener('keydown', () => { ocupat = Date.now(); colt(); });
     addEventListener('pointerdown', e => { if (!el.contains(e.target) && !balon.contains(e.target) && e.target !== buton) { ocupat = Date.now(); colt(); } });
     addEventListener('scroll', () => { const n = Date.now(); if (n - ultimScroll < 60) { ocupat = n; colt(); } ultimScroll = n; }, { passive: true });
     setInterval(() => {
       if (deschis || Date.now() - ocupat < 6000) return;
-      if (Date.now() - ultimaMiscare > 6000) { tx = Math.min(Math.max(mx + 50, 20), innerWidth - el.offsetWidth - 20); ty = Math.min(Math.max(my - 130, 60), innerHeight - el.offsetHeight - 60); }
+      if (Date.now() - ultimaMiscare > 6000) { tx = Math.min(Math.max(mx + 50, 20), innerWidth - lat() - 20); ty = Math.min(Math.max(my - 130, 60), innerHeight - inalt() - 100); }
       else if (Math.random() < .55) alege();
     }, 3500);
     const deschide = () => { deschis = !deschis; balon.style.display = deschis ? 'block' : 'none'; if (deschis) { tx = x; ty = y; balon.querySelector('input').focus(); } };
     el.onclick = deschide; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); deschide(); } };
+    const sel = script.getAttribute('data-liber'), scena = sel ? document.querySelector(sel) : null;
+    const peEcran = () => !scena || (scena.getBoundingClientRect().width > 0 && (!scena.checkVisibility || scena.checkVisibility({ opacityProperty: true, visibilityProperty: true })));
+    let era = true;
     (function pas() {
+      const e = peEcran(); if (e !== era) { era = e; el.style.display = e ? '' : 'none'; if (!e && deschis) inchide(); }
       t += .05; const dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
       x += dx * .02; y += dy * .02;
       const zboara = d > 25; if (zboara && Math.abs(dx) > 8) dir = dx > 0 ? 1 : -1;
