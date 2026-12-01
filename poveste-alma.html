@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neobyte EXPO · L’Aventure de Neoland</title>
+<link rel="icon" href="neobyte-emblema.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0620;color:#fff;font-family:system-ui,-apple-system,sans-serif;overflow:hidden}
+.scena{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*1672/941));aspect-ratio:1672/941}
+.scena img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .45s;user-select:none;-webkit-user-drag:none}
+.scena img.vizibil{opacity:1}
+.zona{position:absolute;z-index:3;top:90%;height:8.5%;border:0;border-radius:30px;background:transparent;cursor:pointer;transition:box-shadow .2s}
+.zona:hover,.zona:focus-visible{box-shadow:0 0 22px #7fe4ff;outline:0}
+#inapoi{left:2%;width:19%}#inainte{right:1%;width:19.5%}
+.sus{position:fixed;z-index:5;top:10px;right:10px;display:flex;gap:8px;align-items:center}
+.sus a,.sus span{font-size:13px;color:#fff;text-decoration:none;background:#12052cd9;border:1px solid #ffce4d;border-radius:18px;padding:6px 12px}
+.sus a:hover{background:#2b0f55}
+#final{position:absolute;z-index:4;left:50%;bottom:6%;transform:translateX(-50%);display:none;gap:10px}
+#final a{font-weight:800;color:#1a0b00;text-decoration:none;background:linear-gradient(#ffeaa6,#ffbd37);border-radius:26px;padding:12px 22px;box-shadow:0 0 22px #ffc44b88;white-space:nowrap}
+#final.arata{display:flex}
+#incarcare{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:radial-gradient(ellipse,#2a1060,#0b0620 75%);transition:opacity .5s}
+#incarcare.gata{opacity:0;pointer-events:none}
+#incarcare div{width:min(420px,80vw);text-align:center}
+#incarcare img{width:100%;height:auto}
+#bara{height:10px;border:1px solid #c99bff;border-radius:10px;overflow:hidden;margin-top:14px}
+#bara i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ffce4d);transition:width .2s}
+@media(max-width:650px){.sus a,.sus span{font-size:11px;padding:4px 9px}}
+</style>
+</head>
+<body>
+<div id="incarcare"><div><img src="neobyte-logo.png" alt="Neobyte Construction"><div id="bara"><i id="umple"></i></div></div></div>
+<div class="sus"><span id="numar">1 / 28</span><a href="fabrikq.html#hol" title="Retour au hall FABRIKQ">🏠 FABRIKQ</a></div>
+<main class="scena" id="scena" aria-label="L’Aventure de Neoland — histoire illustrée">
+  <img id="a" alt=""><img id="b" alt="">
+  <button class="zona" id="inapoi" aria-label="Chapitre précédent"></button>
+  <button class="zona" id="inainte" aria-label="Chapitre suivant"></button>
+  <div id="final"><a href="fabrikq.html#hol">↩ Retour à FABRIKQ</a></div>
+</main>
+<script>
+(function(){
+  var N=28, i=0, fata=document.getElementById('a'), spate=document.getElementById('b'), cache={};
+  function src(k){return 'poveste-alma/p'+(k<9?'0':'')+(k+1)+'.webp';}
+  function incarca(k){if(k<0||k>=N)return null;if(!cache[k]){var im=new Image();im.src=src(k);cache[k]=im;}return cache[k];}
+  function arata(k){
+    i=Math.max(0,Math.min(N-1,k));
+    spate.src=src(i);spate.alt='Chapitre — image '+(i+1)+' sur '+N;
+    spate.classList.add('vizibil');fata.classList.remove('vizibil');
+    var t=fata;fata=spate;spate=t;
+    document.getElementById('numar').textContent=(i+1)+' / '+N;
+    document.getElementById('inainte').style.display=i===N-1?'none':'';
+    document.getElementById('final').classList.toggle('arata',i===N-1);
+    incarca(i+1);incarca(i+2);
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function urm(){if(i<N-1)arata(i+1)}
+  function prec(){if(i>0)arata(i-1);else location.href='fabrikq.html#hol'}
+  document.getElementById('inainte').onclick=urm;
+  document.getElementById('inapoi').onclick=prec;
+  addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' ')urm();if(e.key==='ArrowLeft')prec();});
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){d<0?urm():prec()}x0=null},{passive:true});
+  var start=parseInt((location.hash||'').slice(1),10);start=(start>=1&&start<=N)?start-1:0;
+  var gata=0,trebuie=[start,start+1,start+2].filter(function(k){return k<N});
+  function pas(){gata++;document.getElementById('umple').style.width=Math.round(gata/trebuie.length*100)+'%';
+    if(gata===trebuie.length){arata(start);setTimeout(function(){document.getElementById('incarcare').classList.add('gata')},300);
+      setTimeout(function(){for(var k=0;k<N;k++)incarca(k)},1500);}}
+  trebuie.forEach(function(k){var im=incarca(k);if(im.complete)pas();else{im.onload=pas;im.onerror=pas;}});
+})();
+</script>
+</body>
+</html>
